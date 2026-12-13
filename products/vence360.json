@@ -1,0 +1,167 @@
+{
+  "id": "vence360",
+  "name": "Vence360",
+  "internalNames": [],
+  "repository": {
+    "remote": "https://github.com/fmirandape/Vence360",
+    "localPath": "/Users/farithmiranda/Vence360",
+    "branch": "main",
+    "notes": "Repositorio completo y documentado (README, docs/). Copia local en el Mac detectada por nombre, no inspeccionada."
+  },
+  "description": "SaaS B2B multiempresa para registrar, controlar y notificar con anticipación vencimientos de una organización: contratos, licencias, pólizas, certificaciones, permisos, mantenimientos, obligaciones tributarias, dominios y certificados SSL.",
+  "status": {
+    "stage": "mvp",
+    "summary": "Fase 1 (MVP) completa en código (etapas 0 a 7), con pruebas automáticas (124 pytest, 20 Playwright según docs/PROGRESS.md). No desplegado: docs/PRODUCTION_CHECKLIST.md tiene pendientes de TLS, SMTP real, respaldos, legal y monitoreo.",
+    "verified": true
+  },
+  "technologies": [
+    "Next.js 16.5",
+    "React 19.3",
+    "TypeScript 5.9",
+    "Tailwind CSS 4",
+    "Recharts",
+    "lucide-react",
+    "FastAPI",
+    "SQLAlchemy 2",
+    "Alembic",
+    "Celery + Redis",
+    "PostgreSQL 16 con RLS",
+    "Nginx",
+    "Docker Compose",
+    "Mailpit (desarrollo)",
+    "Playwright",
+    "GitHub Actions"
+  ],
+  "urls": {
+    "local": "http://localhost",
+    "localDev": "http://localhost:3000",
+    "apiDocs": "http://localhost/api/v1/docs",
+    "mailpit": "http://localhost:8025",
+    "commercial": null
+  },
+  "run": {
+    "local": [
+      "cp .env.example .env  # cambiar secretos de ejemplo",
+      "docker compose up -d --build",
+      "docker compose exec backend python -m app.cli.seed_demo"
+    ],
+    "requirements": [
+      "Docker",
+      "Docker Compose v2"
+    ]
+  },
+  "visualIdentity": {
+    "logo": {
+      "type": "tipográfico",
+      "source": "frontend/src/components/logo.tsx: cuadro azul eléctrico con 'V' blanca + 'Vence' (navy) '360' (esmeralda). No hay archivo de imagen de logo."
+    },
+    "colors": {
+      "navy900": "#0B2545",
+      "navy950": "#071A33",
+      "navy800": "#0F2A4F",
+      "navy700": "#13315C",
+      "electric600": "#1D4ED8",
+      "electric500": "#2563EB",
+      "emeraldBrand": "#10B981",
+      "background": "slate-50"
+    },
+    "fonts": [
+      "Inter Variable (@fontsource-variable/inter)"
+    ],
+    "tone": "Profesional B2B; lema: 'Controla tus vencimientos. Protege tu negocio.' Admite modo oscuro."
+  },
+  "audience": [
+    "Mipymes en Colombia",
+    "Firmas contables",
+    "Consultorios",
+    "Transporte",
+    "Propiedad horizontal",
+    "Tecnología",
+    "Abogados",
+    "Servicios y profesionales independientes"
+  ],
+  "verifiedFeatures": [
+    "Registro de organización, login, verificación de correo, recuperación de contraseña, invitaciones",
+    "Multiempresa con aislamiento por Row Level Security",
+    "Roles (RBAC de 5 roles) y límites por plan",
+    "Obligaciones con categorías, sedes, áreas, responsables, periodicidad, criticidad, valor, comentarios e historial",
+    "Semáforo de estado con umbrales configurables por organización",
+    "Motor de vencimientos con alertas por correo y en la app, reintentos y escalamiento",
+    "Renovaciones con fecha sugerida por periodicidad e historial de costos",
+    "Tablero con indicadores y gráfica de vencimientos por mes",
+    "Calendario mensual y vista de lista",
+    "Importación desde Excel/CSV con vista previa y validación por fila",
+    "Exportación CSV",
+    "Auditoría consultable y exportable",
+    "Landing con planes, preguntas frecuentes y formulario de solicitud de demostración",
+    "Datos de demostración 'Empresa Demo SAS' (50 obligaciones ficticias) con comando seed_demo"
+  ],
+  "pendingFeatures": [
+    "Pendientes de producción en docs/PRODUCTION_CHECKLIST.md (TLS, SMTP real, respaldos programados, revisión legal, monitoreo)",
+    "Integración de pagos (Fase 2; hoy las suscripciones se gestionan a mano)",
+    "WhatsApp y SMS (Fase 2)",
+    "Autenticación de dos factores (Fase 2)",
+    "Exportación iCal y reportes descargables",
+    "Pantalla para crear el primer superadministrador"
+  ],
+  "commercialBenefits": [
+    "Todos los vencimientos (contratos, pólizas, licencias, permisos, impuestos, mantenimientos) en un solo lugar",
+    "Alertas por correo y en la app antes de que algo se venza",
+    "Responsables y escalamiento al suplente",
+    "Migración rápida desde Excel con plantilla y validación",
+    "Trazabilidad con historial y auditoría",
+    "Plan Free para empezar sin tarjeta"
+  ],
+  "businessModel": {
+    "verified": [
+      "Suscripción mensual o anual en COP: Free $0 (5 obligaciones, 1 usuario), Básico $29.900/mes, Profesional $69.900/mes, Empresarial $149.900/mes (backend/migrations/versions/20261213_0001_auth_y_multi_tenant.py)"
+    ],
+    "assumptions": [
+      "El cobro aún no está automatizado (PRODUCTION_CHECKLIST sección 9)."
+    ]
+  },
+  "marketing": {
+    "captureRoutes": [
+      "/",
+      "/app",
+      "/app/obligaciones",
+      "/app/obligaciones/nueva",
+      "/app/calendario",
+      "/app/renovaciones",
+      "/app/notificaciones",
+      "/app/obligaciones/importar"
+    ],
+    "demoDataCommand": "docker compose exec backend python -m app.cli.seed_demo",
+    "language": "es",
+    "launchState": "demo",
+    "brand": {
+      "primary": "#1D4ED8",
+      "primaryDark": "#13315C",
+      "accent": "#10B981",
+      "dark": "#0B2545",
+      "darkAlt": "#13315C",
+      "light": "#EEF3FA",
+      "text": "#0B2545",
+      "muted": "#64748B",
+      "font": "Inter",
+      "logoMark": "V",
+      "logoText": [
+        "Vence",
+        "360"
+      ]
+    }
+  },
+  "lastReviewed": "2026-12-13",
+  "sources": [
+    "README.md",
+    "docs/PROGRESS.md",
+    "docs/PRODUCTION_CHECKLIST.md",
+    "docs/PLAN_FASE1.md",
+    "frontend/package.json",
+    "frontend/src/app/globals.css",
+    "frontend/src/components/logo.tsx",
+    "frontend/src/app/page.tsx",
+    "backend/migrations/versions/20261213_0001_auth_y_multi_tenant.py",
+    "docker-compose.yml"
+  ]
+}

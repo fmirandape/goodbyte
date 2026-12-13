@@ -1,0 +1,84 @@
+import fs from "node:fs";
+import path from "node:path";
+import { PRODUCTS_DIR } from "./paths.ts";
+
+export interface CaptureAction {
+  /** goto: navega a una ruta · click: clic en texto visible · fill: escribe en un placeholder · wait: espera ms · shot: captura */
+  do: "goto" | "click" | "fill" | "wait" | "shot" | "scroll";
+  path?: string;
+  text?: string;
+  placeholder?: string;
+  value?: string;
+  ms?: number;
+  name?: string;
+  y?: number;
+}
+
+export interface CaptureConfig {
+  /** static: sirve una carpeta ya compilada (solo lectura) · url: la app ya está corriendo */
+  serve: { type: "static"; dir: string; port?: number } | { type: "url"; baseUrl: string };
+  viewport: { width: number; height: number; deviceScaleFactor: number };
+  device: "phone" | "laptop";
+  flows: { name: string; actions: CaptureAction[] }[];
+}
+
+export interface Product {
+  id: string;
+  name: string;
+  description: string;
+  status: { stage: string; summary: string };
+  repository: { remote: string | null; localPath: string | null; branch?: string };
+  urls: { local: string | null; commercial: string | null };
+  technologies: string[];
+  visualIdentity: { colors: Record<string, string | string[]>; fonts: string[]; tone: string; logo: { type: string; source: string } };
+  audience: string[];
+  verifiedFeatures: string[];
+  commercialBenefits: string[];
+  lastReviewed: string;
+  marketing: { capture?: CaptureConfig; brand?: Brand; [k: string]: unknown };
+}
+
+/** Tokens visuales que usan las plantillas. */
+export interface Brand {
+  primary: string;
+  primaryDark: string;
+  accent: string;
+  dark: string;
+  darkAlt: string;
+  light: string;
+  text: string;
+  muted: string;
+  font: string;
+  logoMark: string;
+  logoText: [string, string];
+}
+
+interface CatalogEntry { id: string; config: string; doc: string; active: boolean }
+
+const REQUIRED = ["id", "name", "repository", "description", "status", "technologies", "urls", "visualIdentity", "audience", "verifiedFeatures", "commercialBenefits", "lastReviewed"];
+
+export function loadCatalog(): CatalogEntry[] {
+  const raw = JSON.parse(fs.readFileSync(path.join(PRODUCTS_DIR, "catalog.json"), "utf8"));
+  return raw.products as CatalogEntry[];
+}
+
+export function validate(p: Record<string, unknown>): string[] {
+  return REQUIRED.filter((k) => p[k] === undefined || p[k] === null || p[k] === "").map((k) => `falta "${k}"`);
+}
+
+export function loadProduct(id: string): Product {
+  const entry = loadCatalog().find((e) => e.id === id);
+  if (!entry) throw new Error(`Producto "${id}" no está en products/catalog.json`);
+  const p = JSON.parse(fs.readFileSync(path.join(PRODUCTS_DIR, entry.config), "utf8"));
+  const errors = validate(p);
+  if (errors.length) throw new Error(`${entry.config}: ${errors.join(", ")}`);
+  return p as Product;
+}
+
+/** Resuelve --product=id|all a la lista de productos activos. */
+export function selectProducts(arg: string | undefined): Product[] {
+  const active = loadCatalog().filter((e) => e.active);
+  if (!arg) throw new Error("Indica --product=<id> o --product=all");
+  const ids = arg === "all" ? active.map((e) => e.id) : arg.split(",");
+  return ids.map(loadProduct);
+}

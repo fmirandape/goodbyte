@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="{{CSS_URL}}">
+<script>window.DATA = {{DATA}};</script>
+</head>
+<body>
+<script>
+(() => {
+  const D = window.DATA, b = D.brand, s = D.scene;
+  const root = document.documentElement.style;
+  root.setProperty("--w", D.w + "px"); root.setProperty("--h", D.h + "px");
+  for (const k of ["primary", "primaryDark", "accent", "dark", "darkAlt", "light", "text", "muted"]) root.setProperty("--" + k, b[k]);
+  const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const tall = D.h / D.w > 1.5;
+  const logo = `<span class="logo"><span class="mark">${esc(b.logoMark)}</span><span>${esc(b.logoText[0])}<span class="t2">${esc(b.logoText[1])}</span></span></span>`;
+  const top = (badge = true) => `<div class="top a" style="--d:.1s">${logo}${badge && D.badge ? `<span class="badge">${esc(D.badge)}</span>` : ""}</div>`;
+  const head = (d0 = .25) => `
+    ${s.eyebrow ? `<div class="eyebrow a" style="--d:${d0}s">${esc(s.eyebrow)}</div>` : ""}
+    <h1 class="a${String(s.title).length > 34 ? " long" : ""}" style="--d:${d0 + .12}s">${esc(s.title)}</h1>
+    ${s.subtitle ? `<p class="sub a" style="--d:${d0 + .26}s">${esc(s.subtitle)}</p>` : ""}`;
+  const phone = (pw, d = .5) => `
+    <div class="phone" style="--pw:${pw}px"><div class="a-rise" style="--d:${d}s"><div class="a-drift">
+      <span class="btn b1"></span><span class="btn b2"></span><span class="btn b3"></span>
+      <div class="frame"><div class="screen"><img src="${esc(D.capture)}"></div></div>
+    </div></div></div>`;
+  const bullets = (items, icon, d0) => `<ul class="bullets">${items.map((t, i) =>
+    `<li class="a" style="--d:${d0 + i * .28}s"><span class="ic">${icon}</span><span>${esc(t)}</span></li>`).join("")}</ul>`;
+  const foot = D.footnote && s.layout !== "problem" ? `<div class="foot"><span>${esc(D.footnote)}</span></div>` : "";
+  const bg = `<div class="bg"><div class="glow g1"></div><div class="glow g2"></div></div>`;
+
+  let theme = "dark", html = "";
+  switch (s.layout) {
+    case "hero":
+      html = top() + head() + `<div class="stage" style="--pw:${tall ? 720 : 600}px">${phone(tall ? 720 : 600, .55)}</div>`;
+      break;
+    case "feature": {
+      theme = "light";
+      const pw = tall ? 700 : 560;
+      const chips = (s.chips || []).map((c, i) =>
+        `<div class="chip a-pop" style="--d:${1 + i * .3}s; ${i % 2 ? "right:-10px; top:" + (tall ? 520 : 330) : "left:-10px; top:" + (tall ? 260 : 150)}px"><span class="dot"></span>${esc(c)}</div>`).join("");
+      html = top() + head() + `<div class="stage">${phone(pw, .55)}${chips}</div>`;
+      break;
+    }
+    case "benefits": {
+      const pw = tall ? 520 : 440;
+      html = top() + head() + `<div class="split" style="--pw:${pw}px">${bullets(s.bullets || [], "✓", .7)}<div style="position:relative">${phone(pw, .45)}</div></div>`;
+      break;
+    }
+    case "problem":
+      html = `<div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding-bottom:140px">${head(.15)}${bullets(s.bullets || [], "✕", .9)}</div>`;
+      break;
+    case "cta":
+      theme = "brand";
+      html = `<div class="cta-wrap"><div class="a-pop" style="--d:.1s">${logo}</div>
+        <h1 class="a" style="--d:.45s">${esc(s.title)}</h1>
+        ${s.subtitle ? `<p class="sub a" style="--d:.6s">${esc(s.subtitle)}</p>` : ""}
+        ${s.eyebrow ? `<div class="pill a-pop" style="--d:.9s">${esc(s.eyebrow)}</div>` : ""}</div>`;
+      break;
+  }
+  document.body.className = theme + " " + s.layout;
+  document.body.innerHTML = `<div class="canvas">${bg}${html}</div>${foot}`;
+})();
+</script>
+</body>
+</html>

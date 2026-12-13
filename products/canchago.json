@@ -1,0 +1,290 @@
+{
+  "id": "canchago",
+  "name": "CanchaGo",
+  "internalNames": [
+    "GoBall (nombre actual en el código: app.json, package.json y pantallas)"
+  ],
+  "repository": {
+    "remote": "https://github.com/fmirandape/GoBall.git",
+    "localPath": "/Users/farithmiranda/Proyectos/Claude/CanchaGo",
+    "branch": "main",
+    "notes": "El repo fmirandape/Canchago solo contiene un gitlink vacío a 'CanchaGo' (sin .gitmodules); el código real está en la ruta local, cuyo remote es fmirandape/GoBall. GoBall no fue verificado desde GoodByte (fuera del alcance de acceso)."
+  },
+  "description": "App móvil y web para buscar y reservar canchas deportivas (fútbol, basketball y pádel), con un modo para dueños que gestionan sus canchas, reservas y finanzas.",
+  "status": {
+    "stage": "prototipo",
+    "summary": "Prototipo de interfaz (Expo/React Native) con datos simulados. Sin backend, sin autenticación real, sin pagos reales y sin persistencia. Últimos commits: marzo de 2026.",
+    "verified": true
+  },
+  "technologies": [
+    "Expo SDK 55",
+    "React Native 0.83",
+    "React 19.2",
+    "expo-router",
+    "TypeScript 5.9",
+    "react-native-web",
+    "TanStack Query (instalado, sin uso de API)",
+    "lucide-react-native",
+    "Inter (@expo-google-fonts/inter)",
+    "Vercel (configuración de export web)"
+  ],
+  "urls": {
+    "local": "http://localhost:8081",
+    "commercial": null
+  },
+  "run": {
+    "local": [
+      "npm install",
+      "npx expo start --web --port 8081"
+    ],
+    "requirements": [
+      "Node.js",
+      "npm"
+    ]
+  },
+  "visualIdentity": {
+    "logo": {
+      "type": "provisional",
+      "source": "Emoji ⚽ sobre degradado verde en app/(auth)/welcome.tsx; assets/icon.png es el ícono por defecto de la plantilla Expo (no es un logo propio)."
+    },
+    "colors": {
+      "primary": "#10B981",
+      "primaryDark": "#059669",
+      "primaryLight": "#D1FAE5",
+      "secondary": "#F59E0B",
+      "dark": "#0F172A",
+      "background": "#F8FAFC",
+      "owner": "#8B5CF6",
+      "soccer": "#10B981",
+      "basketball": "#F97316",
+      "padel": "#8B5CF6",
+      "welcomeGradient": [
+        "#0F172A",
+        "#1E3A5F",
+        "#0F172A"
+      ]
+    },
+    "fonts": [
+      "Inter 400",
+      "Inter 600",
+      "Inter 700"
+    ],
+    "tone": "Deportivo, cercano; tagline en código: 'Reserva tu cancha en segundos'."
+  },
+  "audience": [
+    "Jugadores que reservan canchas (modo 'Soy Jugador')",
+    "Dueños de canchas (modo 'Soy Dueño')"
+  ],
+  "verifiedFeatures": [
+    "Pantalla de bienvenida con selección de modo jugador o dueño",
+    "Login, registro y botones de Google/Apple (simulados, sin validación real)",
+    "Explorar canchas: búsqueda por texto y filtro por deporte, destacadas",
+    "Detalle de cancha: precio por hora, horario, descripción, amenities, administrador",
+    "Flujo de reserva en pasos: fecha, horario, duración, resumen, pago (simulado con MercadoPago) y confirmación con código QR en texto",
+    "Mis reservas del jugador con cancelación",
+    "Perfil del jugador",
+    "Panel del dueño: ingresos de la semana, reservas de hoy, ocupación, mis canchas",
+    "Gestión de canchas del dueño (agregar es solo demo)",
+    "Calendario de reservas del dueño",
+    "Finanzas del dueño: ingresos por periodo y deporte, últimos pagos",
+    "Perfil del dueño"
+  ],
+  "pendingFeatures": [
+    "Backend y base de datos",
+    "Autenticación real (incluye Google y Apple)",
+    "Pagos reales (MercadoPago aparece solo como interfaz)",
+    "Mapa de canchas (existe el estado 'map' pero no se renderiza)",
+    "Geolocalización (expo-location instalado, sin uso)",
+    "Persistencia de reservas (hoy viven en memoria)",
+    "Logo e ícono propios",
+    "Definir nombre definitivo: CanchaGo o GoBall"
+  ],
+  "commercialBenefits": [
+    "Reserva de cancha en pocos pasos desde el teléfono (verificado como flujo de interfaz)",
+    "Para dueños: vista de ingresos, ocupación y reservas en un panel (verificado como interfaz con datos simulados)"
+  ],
+  "businessModel": {
+    "verified": [],
+    "assumptions": [
+      "Precios de canchas en USD en los datos de ejemplo; ciudad de ejemplo Buenos Aires. No hay planes, comisiones ni suscripciones en el código."
+    ]
+  },
+  "marketing": {
+    "language": "es",
+    "launchState": "proximamente",
+    "brand": {
+      "primary": "#10B981",
+      "primaryDark": "#059669",
+      "accent": "#F59E0B",
+      "dark": "#0F172A",
+      "darkAlt": "#1E3A5F",
+      "light": "#D1FAE5",
+      "text": "#0F172A",
+      "muted": "#64748B",
+      "font": "Inter",
+      "logoMark": "⚽",
+      "logoText": [
+        "Cancha",
+        "Go"
+      ]
+    },
+    "capture": {
+      "serve": {
+        "type": "static",
+        "dir": "${localPath}/dist"
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "deviceScaleFactor": 3
+      },
+      "device": "phone",
+      "flows": [
+        {
+          "name": "jugador",
+          "actions": [
+            {
+              "do": "goto",
+              "path": "/login?mode=user"
+            },
+            {
+              "do": "fill",
+              "placeholder": "tu@email.com",
+              "value": "demo@canchago.example"
+            },
+            {
+              "do": "fill",
+              "placeholder": "••••••••",
+              "value": "demo-ficticia"
+            },
+            {
+              "do": "click",
+              "text": "Iniciar Sesión"
+            },
+            {
+              "do": "wait",
+              "ms": 1800
+            },
+            {
+              "do": "shot",
+              "name": "explorar",
+              "ms": 1500
+            },
+            {
+              "do": "click",
+              "text": "Cancha Central FC"
+            },
+            {
+              "do": "shot",
+              "name": "detalle-cancha",
+              "ms": 1500
+            },
+            {
+              "do": "click",
+              "text": "Reservar ahora"
+            },
+            {
+              "do": "wait",
+              "ms": 1000
+            },
+            {
+              "do": "click",
+              "text": "16:00"
+            },
+            {
+              "do": "shot",
+              "name": "reserva-horario"
+            }
+          ]
+        },
+        {
+          "name": "reservas",
+          "actions": [
+            {
+              "do": "goto",
+              "path": "/reservations"
+            },
+            {
+              "do": "shot",
+              "name": "mis-reservas",
+              "ms": 1500
+            }
+          ]
+        },
+        {
+          "name": "dueno",
+          "actions": [
+            {
+              "do": "goto",
+              "path": "/login?mode=owner"
+            },
+            {
+              "do": "fill",
+              "placeholder": "tu@email.com",
+              "value": "dueno@canchago.example"
+            },
+            {
+              "do": "fill",
+              "placeholder": "••••••••",
+              "value": "demo-ficticia"
+            },
+            {
+              "do": "click",
+              "text": "Iniciar Sesión"
+            },
+            {
+              "do": "wait",
+              "ms": 1800
+            },
+            {
+              "do": "shot",
+              "name": "panel-dueno",
+              "ms": 1500
+            }
+          ]
+        },
+        {
+          "name": "finanzas",
+          "actions": [
+            {
+              "do": "goto",
+              "path": "/finances"
+            },
+            {
+              "do": "shot",
+              "name": "finanzas",
+              "ms": 1500
+            }
+          ]
+        },
+        {
+          "name": "calendario",
+          "actions": [
+            {
+              "do": "goto",
+              "path": "/calendar"
+            },
+            {
+              "do": "shot",
+              "name": "calendario",
+              "ms": 1500
+            }
+          ]
+        }
+      ]
+    },
+    "captureNotes": "Se sirve la exportación web ya compilada (dist/) en modo solo lectura; su bundle coincide con el código actual (entry-7a1242...). Datos ficticios embebidos en data/courts.ts. Evitar pantallas de bienvenida y perfil: muestran el nombre GoBall."
+  },
+  "lastReviewed": "2026-12-13",
+  "sources": [
+    "package.json",
+    "app.json",
+    "vercel.json",
+    "constants/colors.ts",
+    "constants/index.ts",
+    "context/AppContext.tsx",
+    "data/courts.ts",
+    "app/**",
+    "git log (3 commits)"
+  ]
+}

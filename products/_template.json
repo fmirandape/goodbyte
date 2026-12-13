@@ -1,0 +1,25 @@
+{
+  "id": "nuevo-producto",
+  "name": "Nombre comercial",
+  "internalNames": [],
+  "repository": { "remote": null, "localPath": null, "branch": "main", "notes": "" },
+  "description": "",
+  "status": { "stage": "idea | prototipo | mvp | beta | produccion", "summary": "", "verified": false },
+  "technologies": [],
+  "urls": { "local": null, "commercial": null },
+  "run": { "local": [], "requirements": [] },
+  "visualIdentity": {
+    "logo": { "type": "", "source": "" },
+    "colors": {},
+    "fonts": [],
+    "tone": ""
+  },
+  "audience": [],
+  "verifiedFeatures": [],
+  "pendingFeatures": [],
+  "commercialBenefits": [],
+  "businessModel": { "verified": [], "assumptions": [] },
+  "marketing": { "captureRoutes": [], "demoDataCommand": null, "language": "es" },
+  "lastReviewed": "AAAA-MM-DD",
+  "sources": []
+}

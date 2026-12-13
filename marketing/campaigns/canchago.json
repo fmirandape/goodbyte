@@ -1,0 +1,77 @@
+{
+  "product": "canchago",
+  "notes": "Textos en español basados solo en verifiedFeatures de products/canchago.json. El producto es un prototipo: todo se presenta como 'Próximamente'. La escena de problema es copy comercial (hipótesis), no una función.",
+  "badge": "Próximamente",
+  "footnote": "Capturas reales del prototipo · datos de demostración",
+  "ads": [
+    {
+      "id": "01-hero",
+      "layout": "hero",
+      "eyebrow": "Fútbol · Basketball · Pádel",
+      "title": "Reserva tu cancha en segundos",
+      "subtitle": "Busca, elige tu horario y listo. Todo desde el celular.",
+      "capture": "explorar"
+    },
+    {
+      "id": "02-horarios",
+      "layout": "feature",
+      "eyebrow": "Reserva en pocos pasos",
+      "title": "Fecha, hora y duración en una sola pantalla",
+      "subtitle": "Ves los horarios disponibles y el total antes de confirmar.",
+      "capture": "reserva-horario",
+      "chips": ["Horarios disponibles", "Precio por hora"]
+    },
+    {
+      "id": "03-reservas",
+      "layout": "feature",
+      "eyebrow": "Para jugadores",
+      "title": "Tus reservas, siempre a mano",
+      "subtitle": "Consulta tus partidos activos, tu código QR y cancela si lo necesitas.",
+      "capture": "mis-reservas",
+      "chips": ["Código QR", "Cancelación"]
+    },
+    {
+      "id": "04-duenos",
+      "layout": "benefits",
+      "eyebrow": "Para dueños de canchas",
+      "title": "Tu negocio en un panel",
+      "capture": "finanzas",
+      "bullets": ["Reservas del día y calendario", "Ingresos por día, semana y mes", "Ingresos por deporte"]
+    }
+  ],
+  "reel": {
+    "scenes": [
+      {
+        "layout": "problem",
+        "duration": 4.5,
+        "eyebrow": "¿Te ha pasado?",
+        "title": "Armas el partido… y no encuentras cancha libre",
+        "bullets": ["Llamar a varias canchas", "Preguntar horarios uno por uno", "Confirmar por mensaje"]
+      },
+      {
+        "layout": "hero",
+        "duration": 5,
+        "eyebrow": "Presentamos",
+        "title": "CanchaGo",
+        "subtitle": "Encuentra y reserva canchas de fútbol, basketball y pádel.",
+        "capture": "explorar"
+      },
+      {
+        "layout": "benefits",
+        "duration": 5,
+        "eyebrow": "Así de simple",
+        "title": "Reserva en pocos pasos",
+        "capture": "reserva-horario",
+        "bullets": ["Busca por deporte", "Elige fecha, hora y duración", "Recibe tu código QR"]
+      },
+      {
+        "layout": "cta",
+        "duration": 4.5,
+        "eyebrow": "Muy pronto",
+        "title": "Tu próxima cancha, a un toque",
+        "subtitle": "Síguenos para enterarte del lanzamiento."
+      }
+    ]
+  },
+  "caption": "Armar el partido es fácil. Encontrar cancha libre, no tanto. ⚽🏀🎾\n\nCanchaGo te deja buscar canchas de fútbol, basketball y pádel, elegir fecha, hora y duración, y tener tu reserva con código QR.\n\n¿Tienes canchas? También tendrás un panel con reservas e ingresos.\n\nPróximamente. Síguenos para enterarte del lanzamiento.\n\n#CanchaGo #Fútbol5 #Pádel #Basketball #ReservaDeCanchas"
+}

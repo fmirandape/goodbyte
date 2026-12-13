@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "description": "Índice de productos de GoodByte. Cada producto tiene su propio archivo de configuración (products/<id>.json) y su ficha (products/<id>.md). Para incorporar una app nueva: copiar products/_template.json, completarlo y añadir una entrada aquí.",
+  "lastReviewed": "2026-12-13",
+  "products": [
+    { "id": "canchago", "config": "canchago.json", "doc": "canchago.md", "active": true },
+    { "id": "vence360", "config": "vence360.json", "doc": "vence360.md", "active": true }
+  ]
+}
