@@ -1,137 +1,121 @@
 {
   "id": "canchago",
   "name": "CanchaGo",
-  "internalNames": [
-    "GoBall (nombre actual en el código: app.json, package.json y pantallas)"
-  ],
   "repository": {
-    "remote": "https://github.com/fmirandape/GoBall.git",
-    "localPath": "/Users/farithmiranda/Proyectos/Claude/CanchaGo",
-    "branch": "main",
-    "notes": "El repo fmirandape/Canchago solo contiene un gitlink vacío a 'CanchaGo' (sin .gitmodules); el código real está en la ruta local, cuyo remote es fmirandape/GoBall. GoBall no fue verificado desde GoodByte (fuera del alcance de acceso)."
+    "remote": "https://github.com/fmirandape/canchago.git",
+    "localPath": "marketing/.cache/canchago",
+    "branch": "claude/responsive-web-version-FRjyf",
+    "notes": "Código real de CanchaGo (HTML/CSS/JS sin framework). Producción en la rama gh-pages (GitHub Pages) con dominio canchago.com.co. Para capturas se clona en marketing/.cache/canchago (ignorado por git); nunca se escribe en este repo desde GoodByte. GoBall (Expo) fue una prueba de concepto descartada: no se usa ni se consulta (Farith, 2026-12-14)."
   },
-  "description": "App móvil y web para buscar y reservar canchas deportivas (fútbol, basketball y pádel), con un modo para dueños que gestionan sus canchas, reservas y finanzas.",
+  "description": "Plataforma web de reservas de canchas deportivas en Bogotá: los dueños registran su cancha y administran turnos en un panel; los clientes buscan, reservan y pagan en línea sin instalar nada.",
   "status": {
-    "stage": "prototipo",
-    "summary": "Prototipo de interfaz (Expo/React Native) con datos simulados. Sin backend, sin autenticación real, sin pagos reales y sin persistencia. Últimos commits: marzo de 2026.",
+    "stage": "mvp-en-produccion",
+    "summary": "Publicado en canchago.com.co. Supabase (Auth, base de datos con RLS, Storage, Edge Functions), pagos Wompi en modo sandbox, correos con Resend. Fase 4 (lanzamiento) pendiente: activar Wompi en producción y sumar canchas reales.",
     "verified": true
   },
   "technologies": [
-    "Expo SDK 55",
-    "React Native 0.83",
-    "React 19.2",
-    "expo-router",
-    "TypeScript 5.9",
-    "react-native-web",
-    "TanStack Query (instalado, sin uso de API)",
-    "lucide-react-native",
-    "Inter (@expo-google-fonts/inter)",
-    "Vercel (configuración de export web)"
+    "HTML/CSS/JS sin framework",
+    "Supabase (Auth, Postgres con RLS, Storage, Edge Functions)",
+    "supabase-js 2.45.4 (UMD desde CDN)",
+    "Wompi (PSE, Nequi, tarjeta; sandbox)",
+    "Resend (correo)",
+    "GitHub Pages + Cloudflare",
+    "Inter (Google Fonts)"
   ],
   "urls": {
-    "local": "http://localhost:8081",
-    "commercial": null
+    "local": null,
+    "commercial": "https://canchago.com.co"
   },
   "run": {
     "local": [
-      "npm install",
-      "npx expo start --web --port 8081"
+      "Servir la carpeta del repo como sitio estático (npm run marketing:capture lo hace solo)",
+      "Las capturas usan datos de demostración simulados; no se conecta al Supabase real"
     ],
     "requirements": [
       "Node.js",
-      "npm"
+      "Clon del repo en marketing/.cache/canchago o GOODBYTE_CANCHAGO_DIST"
     ]
   },
   "visualIdentity": {
     "logo": {
-      "type": "provisional",
-      "source": "Emoji ⚽ sobre degradado verde en app/(auth)/welcome.tsx; assets/icon.png es el ícono por defecto de la plantilla Expo (no es un logo propio)."
+      "type": "emoji + texto",
+      "source": "⚽ + 'CanchaGo' en verde (#22c55e) en la barra de navegación de todas las páginas."
     },
     "colors": {
-      "primary": "#10B981",
-      "primaryDark": "#059669",
-      "primaryLight": "#D1FAE5",
-      "secondary": "#F59E0B",
-      "dark": "#0F172A",
-      "background": "#F8FAFC",
-      "owner": "#8B5CF6",
-      "soccer": "#10B981",
-      "basketball": "#F97316",
-      "padel": "#8B5CF6",
-      "welcomeGradient": [
-        "#0F172A",
-        "#1E3A5F",
-        "#0F172A"
-      ]
+      "background": "#0a0f1e",
+      "card": "#111827",
+      "green": "#22c55e",
+      "greenDark": "#16a34a",
+      "text": "#f9fafb",
+      "muted": "#9ca3af"
     },
     "fonts": [
-      "Inter 400",
-      "Inter 600",
-      "Inter 700"
+      "Inter"
     ],
-    "tone": "Deportivo, cercano; tagline en código: 'Reserva tu cancha en segundos'."
+    "tone": "Directo, en español de Colombia, precios en COP. Lema de la landing: 'Tu cancha, siempre llena. Sin llamadas. Sin WhatsApp.'"
   },
   "audience": [
-    "Jugadores que reservan canchas (modo 'Soy Jugador')",
-    "Dueños de canchas (modo 'Soy Dueño')"
+    "Dueños de canchas deportivas en Bogotá (cliente que paga)",
+    "Jugadores que reservan desde el enlace de la cancha"
   ],
   "verifiedFeatures": [
-    "Pantalla de bienvenida con selección de modo jugador o dueño",
-    "Login, registro y botones de Google/Apple (simulados, sin validación real)",
-    "Explorar canchas: búsqueda por texto y filtro por deporte, destacadas",
-    "Detalle de cancha: precio por hora, horario, descripción, amenities, administrador",
-    "Flujo de reserva en pasos: fecha, horario, duración, resumen, pago (simulado con MercadoPago) y confirmación con código QR en texto",
-    "Mis reservas del jugador con cancelación",
-    "Perfil del jugador",
-    "Panel del dueño: ingresos de la semana, reservas de hoy, ocupación, mis canchas",
-    "Gestión de canchas del dueño (agregar es solo demo)",
-    "Calendario de reservas del dueño",
-    "Finanzas del dueño: ingresos por periodo y deporte, últimos pagos",
-    "Perfil del dueño"
+    "Página pública por cancha (cancha.html?slug=) con disponibilidad por día, turnos libres/ocupados y botón Compartir (Web Share API)",
+    "Reserva con pago en línea vía Wompi: PSE, Nequi o tarjeta (hoy en modo sandbox)",
+    "Código de reserva CGO-XXXXX y correo de confirmación al cliente y aviso al dueño (Resend)",
+    "Búsqueda de canchas con filtros: deporte, localidad, luz, parqueadero, cubierta",
+    "Registro de dueños en 3 pasos y login con correo o Google",
+    "Panel del dueño: reservas de hoy, ingresos de hoy, ocupación de la semana, próxima reserva, bloqueo de turnos",
+    "Panel: secciones Reservas, Calendario, Mi Cancha (datos, foto y 'Tu link público') y Ayuda",
+    "Lista de espera de dueños",
+    "Deportes: Fútbol 5, Fútbol 7, Pádel, Tenis, Básquet, Voleibol",
+    "Política de privacidad (Ley 1581) y aceptación obligatoria al reservar"
   ],
   "pendingFeatures": [
-    "Backend y base de datos",
-    "Autenticación real (incluye Google y Apple)",
-    "Pagos reales (MercadoPago aparece solo como interfaz)",
-    "Mapa de canchas (existe el estado 'map' pero no se renderiza)",
-    "Geolocalización (expo-location instalado, sin uso)",
-    "Persistencia de reservas (hoy viven en memoria)",
-    "Logo e ícono propios",
-    "Definir nombre definitivo: CanchaGo o GoBall"
+    "Wompi en producción (hoy sandbox)",
+    "Enlace corto canchago.com.co/<cancha> funcionando y página con todas las canchas de un dueño (en otro hilo)",
+    "Reseñas reales: las de cancha.html son fijas en el código (4.8, 62 reseñas)",
+    "Alinear la duración de la prueba en la web: dice '30 días' y el banner '3 meses' (Farith eligió 30 días)"
   ],
   "commercialBenefits": [
-    "Reserva de cancha en pocos pasos desde el teléfono (verificado como flujo de interfaz)",
-    "Para dueños: vista de ingresos, ocupación y reservas en un panel (verificado como interfaz con datos simulados)"
+    "Tus clientes reservan y pagan en línea sin llamadas ni WhatsApp",
+    "Cada reserva llega pagada y con código",
+    "Panel con reservas, ingresos y ocupación",
+    "Enlace propio de reservas para compartir (Farith decidió ofrecerlo)",
+    "Sin apps que instalar: todo en el navegador",
+    "Prueba gratis de 30 días (web y Farith, 2026-12-14)"
   ],
   "businessModel": {
-    "verified": [],
-    "assumptions": [
-      "Precios de canchas en USD en los datos de ejemplo; ciudad de ejemplo Buenos Aires. No hay planes, comisiones ni suscripciones en el código."
-    ]
+    "verified": [
+      "Planes en la landing: Gratis (5% por reserva, 30 días de prueba), Básico $49.900 COP/mes (0%), Pro $89.900 COP/mes (hasta 5 canchas)",
+      "CanchaGo recibe el pago vía Wompi y transfiere el 95% al dueño (CLAUDE.md del repo)"
+    ],
+    "assumptions": []
   },
+  "lastReviewed": "2026-12-14",
   "marketing": {
     "language": "es",
-    "launchState": "proximamente",
     "brand": {
-      "primary": "#10B981",
-      "primaryDark": "#059669",
+      "primary": "#22C55E",
+      "primaryDark": "#16A34A",
       "accent": "#F59E0B",
-      "dark": "#0F172A",
-      "darkAlt": "#1E3A5F",
-      "light": "#D1FAE5",
-      "text": "#0F172A",
+      "dark": "#0A0F1E",
+      "darkAlt": "#111827",
+      "light": "#DCFCE7",
+      "text": "#0A0F1E",
       "muted": "#64748B",
       "font": "Inter",
       "logoMark": "⚽",
       "logoText": [
         "Cancha",
         "Go"
-      ]
+      ],
+      "logoAccent": "#22C55E",
+      "logoAccentOnBrand": "#0A0F1E"
     },
     "capture": {
       "serve": {
         "type": "static",
-        "dir": "${localPath}/dist"
+        "dir": "${localPath}"
       },
       "viewport": {
         "width": 390,
@@ -139,193 +123,162 @@
         "deviceScaleFactor": 3
       },
       "device": "phone",
+      "clock": "15:30",
+      "routes": [
+        {
+          "url": "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js",
+          "file": "node_modules/@supabase/supabase-js/dist/umd/supabase.js"
+        }
+      ],
+      "block": [
+        "https://wa.me/**",
+        "https://maps.google.com/**",
+        "https://www.google.com/maps/**",
+        "https://www.googletagmanager.com/**",
+        "https://www.google-analytics.com/**"
+      ],
+      "mock": {
+        "supabase": {
+          "url": "https://xqklrfzhpywbyxhskvtq.supabase.co",
+          "fixtures": "products/demo/canchago-supabase.json",
+          "session": {
+            "userId": "00000000-0000-4000-8000-000000000001",
+            "email": "dueno@ejemplo.test"
+          }
+        }
+      },
       "flows": [
         {
-          "name": "jugador",
+          "name": "landing",
           "actions": [
             {
               "do": "goto",
-              "path": "/login?mode=user"
+              "path": "/index.html"
             },
             {
-              "do": "fill",
-              "placeholder": "tu@email.com",
-              "value": "demo@canchago.example"
+              "do": "shot",
+              "name": "landing"
+            }
+          ]
+        },
+        {
+          "name": "buscar",
+          "actions": [
+            {
+              "do": "goto",
+              "path": "/buscar.html"
             },
             {
-              "do": "fill",
-              "placeholder": "••••••••",
-              "value": "demo-ficticia"
+              "do": "scroll",
+              "y": 330
+            },
+            {
+              "do": "shot",
+              "name": "buscar"
+            }
+          ]
+        },
+        {
+          "name": "cancha",
+          "actions": [
+            {
+              "do": "goto",
+              "path": "/cancha.html?slug=arena-5-chapinero"
+            },
+            {
+              "do": "shot",
+              "name": "cancha"
+            },
+            {
+              "do": "scroll",
+              "y": 1050
             },
             {
               "do": "click",
-              "text": "Iniciar Sesión"
+              "selector": ".date-chip >> nth=1"
             },
             {
               "do": "wait",
-              "ms": 1800
+              "ms": 700
             },
             {
               "do": "shot",
-              "name": "explorar",
-              "ms": 1500
+              "name": "cancha-turnos"
             },
             {
               "do": "click",
-              "text": "Cancha Central FC"
-            },
-            {
-              "do": "shot",
-              "name": "detalle-cancha",
-              "ms": 1500
-            },
-            {
-              "do": "click",
-              "text": "Reservar ahora"
+              "selector": ".slot.free >> nth=9"
             },
             {
               "do": "wait",
-              "ms": 1000
-            },
-            {
-              "do": "click",
-              "text": "16:00"
+              "ms": 700
             },
             {
               "do": "shot",
-              "name": "reserva-horario"
-            }
-          ]
-        },
-        {
-          "name": "jugador-lista",
-          "actions": [
-            {
-              "do": "goto",
-              "path": "/login?mode=user"
-            },
-            {
-              "do": "fill",
-              "placeholder": "tu@email.com",
-              "value": "demo@canchago.example"
-            },
-            {
-              "do": "fill",
-              "placeholder": "••••••••",
-              "value": "demo-ficticia"
+              "name": "cancha-turno-elegido"
             },
             {
               "do": "click",
-              "text": "Iniciar Sesión"
+              "selector": "#btnReserve"
             },
             {
               "do": "wait",
-              "ms": 1800
-            },
-            {
-              "do": "click",
-              "text": "Fútbol"
-            },
-            {
-              "do": "scrollTo",
-              "text": "Canchas cercanas",
-              "y": 68
+              "ms": 800
             },
             {
               "do": "shot",
-              "name": "explorar-lista",
-              "ms": 1500
+              "name": "cancha-reserva"
             }
           ]
         },
         {
-          "name": "reservas",
+          "name": "panel",
           "actions": [
             {
               "do": "goto",
-              "path": "/reservations"
+              "path": "/panel.html"
             },
             {
               "do": "shot",
-              "name": "mis-reservas",
-              "ms": 1500
+              "name": "panel"
+            },
+            {
+              "do": "scroll",
+              "y": 1450
+            },
+            {
+              "do": "shot",
+              "name": "panel-reservas"
             }
           ]
         },
         {
-          "name": "dueno",
+          "name": "panel-mi-cancha",
           "actions": [
             {
               "do": "goto",
-              "path": "/login?mode=owner"
-            },
-            {
-              "do": "fill",
-              "placeholder": "tu@email.com",
-              "value": "dueno@canchago.example"
-            },
-            {
-              "do": "fill",
-              "placeholder": "••••••••",
-              "value": "demo-ficticia"
+              "path": "/panel.html"
             },
             {
               "do": "click",
-              "text": "Iniciar Sesión"
+              "selector": ".tab-item[onclick*=\"'micancha'\"]"
             },
             {
               "do": "wait",
-              "ms": 1800
+              "ms": 800
+            },
+            {
+              "do": "scroll",
+              "y": 330
             },
             {
               "do": "shot",
-              "name": "panel-dueno",
-              "ms": 1500
-            }
-          ]
-        },
-        {
-          "name": "finanzas",
-          "actions": [
-            {
-              "do": "goto",
-              "path": "/finances"
-            },
-            {
-              "do": "shot",
-              "name": "finanzas",
-              "ms": 1500
-            }
-          ]
-        },
-        {
-          "name": "calendario",
-          "actions": [
-            {
-              "do": "goto",
-              "path": "/calendar"
-            },
-            {
-              "do": "shot",
-              "name": "calendario",
-              "ms": 1500
+              "name": "panel-mi-cancha"
             }
           ]
         }
       ]
     },
     "captureNotes": "Se sirve la exportación web ya compilada (dist/) en modo solo lectura; su bundle coincide con el código actual (entry-7a1242...). Datos ficticios embebidos en data/courts.ts. Evitar pantallas de bienvenida y perfil: muestran el nombre GoBall. 'explorar-lista' filtra por Fútbol y parte desde 'Canchas cercanas' para no mostrar la tarjeta destacada cortada a la derecha (decisión de Farith, 2026-12-14)."
-  },
-  "lastReviewed": "2026-12-13",
-  "sources": [
-    "package.json",
-    "app.json",
-    "vercel.json",
-    "constants/colors.ts",
-    "constants/index.ts",
-    "context/AppContext.tsx",
-    "data/courts.ts",
-    "app/**",
-    "git log (3 commits)"
-  ]
+  }
 }
