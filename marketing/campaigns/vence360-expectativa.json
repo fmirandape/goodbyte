@@ -1,6 +1,6 @@
 {
   "product": "vence360",
-  "notes": "Campaña de expectativa (aprobada por Farith el 2026-12-13). Sin fecha de lanzamiento: busca el primer cliente. Llamado: pedir demo por mensaje directo; cuando existan las cuentas de Instagram y TikTok, agregar el @ en la pieza 4.",
+  "notes": "Campaña de expectativa (aprobada por Farith el 2026-12-13). Sin fecha de lanzamiento: busca el primer cliente. Llamado: 'Solicita tu prueba' + 'Escríbenos por mensaje directo', sin 'Próximamente' (Farith, 2026-12-14); cuando existan las cuentas de Instagram y TikTok, agregar el @ en la pieza 4.",
   "footnote": "Captura real · datos ficticios de demostración",
   "pieces": [
     {
@@ -8,8 +8,8 @@
       "layout": "question",
       "duration": 4.5,
       "title": "¿Sabes qué vence este mes en tu empresa?",
-      "subtitle": "Pronto lo sabrás antes de que pase.",
-      "caption": "¿Sabes qué vence este mes en tu empresa? 📅\n\nContratos, pólizas, licencias, permisos, impuestos… Pronto lo sabrás antes de que pase.\n\n#Pymes #Colombia #Empresas"
+      "subtitle": "Hay una forma de saberlo antes de que pase.",
+      "caption": "¿Sabes qué vence este mes en tu empresa? 📅\n\nContratos, pólizas, licencias, permisos, impuestos… Hay una forma de saberlo antes de que pase.\n\n#Pymes #Colombia #Empresas"
     },
     {
       "id": "pista-semaforo",
@@ -26,7 +26,7 @@
       "focus": 0.22,
       "eyebrow": "Pista 1",
       "title": "Cada fecha, con su color.",
-      "caption": "Pista 1 🔴🟠🟡🟢\n\nCada fecha importante de tu empresa, con su color.\n\nMuy pronto te contamos más.",
+      "caption": "Pista 1 🔴🟠🟡🟢\n\nCada fecha importante de tu empresa, con su color.\n\nSigue atento: en la próxima publicación te contamos más.",
       "focusX": 0.75,
       "focusY": 0.5
     },
@@ -54,9 +54,9 @@
       "duration": 4.5,
       "title": "Controla tus vencimientos. Protege tu negocio.",
       "subtitle": "Para empresas en Colombia.",
-      "eyebrow": "Pide una demo gratis",
+      "eyebrow": "Solicita tu prueba",
       "note": "Escríbenos por mensaje directo",
-      "caption": "Te presentamos Vence360 🛡️\n\nContratos, pólizas, licencias, permisos, impuestos y mantenimientos en un solo lugar, con alertas antes de que algo se venza, responsables asignados e importación desde Excel.\n\nPide una demo gratis por mensaje directo.\n\n#Vence360 #Pymes #Colombia"
+      "caption": "Te presentamos Vence360 🛡️\n\nContratos, pólizas, licencias, permisos, impuestos y mantenimientos en un solo lugar, con alertas antes de que algo se venza, responsables asignados e importación desde Excel.\n\nEscríbenos por mensaje directo y solicita tu prueba.\n\n#Vence360 #Pymes #Colombia"
     }
   ]
 }
