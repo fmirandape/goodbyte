@@ -35,7 +35,7 @@ export async function images(p: Product) {
   try {
     for (const ad of c.ads) {
       const file = path.join(out, `${p.id}-${ad.id}.png`);
-      await renderStill({ brand, scene: ad, w: 1080, h: 1350, capturePath: capturePath(p, ad.capture), badge: c.badge, footnote: c.footnote }, file, browser);
+      await renderStill({ brand, scene: ad, w: 1080, h: 1350, capturePath: capturePath(p, ad.capture), badge: c.badge, footnote: c.footnote, device: p.marketing.capture?.device }, file, browser);
       console.log(`  ✓ ${path.basename(file)}`);
     }
   } finally {

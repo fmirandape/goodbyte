@@ -148,8 +148,138 @@
       "logoText": [
         "Vence",
         "360"
+      ],
+      "logoAccent": "#10B981",
+      "logoAccentOnBrand": "#6EE7B7"
+    },
+    "capture": {
+      "serve": {
+        "type": "url",
+        "baseUrl": "http://localhost"
+      },
+      "viewport": {
+        "width": 1280,
+        "height": 800,
+        "deviceScaleFactor": 2
+      },
+      "device": "laptop",
+      "flows": [
+        {
+          "name": "escritorio",
+          "actions": [
+            {
+              "do": "goto",
+              "path": "/ingresar"
+            },
+            {
+              "do": "fill",
+              "label": "Correo electrónico",
+              "value": "admin@empresademo.example"
+            },
+            {
+              "do": "fill",
+              "label": "Contraseña",
+              "valueEnv": "VENCE360_DEMO_PASSWORD"
+            },
+            {
+              "do": "click",
+              "text": "Iniciar sesión"
+            },
+            {
+              "do": "wait",
+              "ms": 2500
+            },
+            {
+              "do": "goto",
+              "path": "/app"
+            },
+            {
+              "do": "shot",
+              "name": "panel",
+              "ms": 1800
+            },
+            {
+              "do": "goto",
+              "path": "/app/obligaciones"
+            },
+            {
+              "do": "shot",
+              "name": "obligaciones",
+              "ms": 1800
+            },
+            {
+              "do": "goto",
+              "path": "/app/notificaciones"
+            },
+            {
+              "do": "shot",
+              "name": "notificaciones",
+              "ms": 1800
+            },
+            {
+              "do": "goto",
+              "path": "/app/calendario"
+            },
+            {
+              "do": "shot",
+              "name": "calendario",
+              "ms": 1800
+            },
+            {
+              "do": "goto",
+              "path": "/app/renovaciones"
+            },
+            {
+              "do": "shot",
+              "name": "renovaciones",
+              "ms": 1800
+            }
+          ]
+        },
+        {
+          "name": "movil",
+          "viewport": {
+            "width": 390,
+            "height": 844,
+            "deviceScaleFactor": 3
+          },
+          "actions": [
+            {
+              "do": "goto",
+              "path": "/ingresar"
+            },
+            {
+              "do": "fill",
+              "label": "Correo electrónico",
+              "value": "admin@empresademo.example"
+            },
+            {
+              "do": "fill",
+              "label": "Contraseña",
+              "valueEnv": "VENCE360_DEMO_PASSWORD"
+            },
+            {
+              "do": "click",
+              "text": "Iniciar sesión"
+            },
+            {
+              "do": "wait",
+              "ms": 2500
+            },
+            {
+              "do": "goto",
+              "path": "/app"
+            },
+            {
+              "do": "shot",
+              "name": "panel-movil",
+              "ms": 1800
+            }
+          ]
+        }
       ]
-    }
+    },
+    "captureNotes": "Requiere el stack de Docker levantado (docker compose up -d) con la organización ficticia 'Empresa Demo SAS' (python -m app.cli.seed_demo). La contraseña de la demo se pasa en la variable VENCE360_DEMO_PASSWORD y nunca se escribe en archivos. La app muestra el aviso 'Entorno de demostración' en todas las pantallas."
   },
   "lastReviewed": "2026-12-13",
   "sources": [

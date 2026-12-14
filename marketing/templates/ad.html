@@ -12,6 +12,8 @@
   const root = document.documentElement.style;
   root.setProperty("--w", D.w + "px"); root.setProperty("--h", D.h + "px");
   for (const k of ["primary", "primaryDark", "accent", "dark", "darkAlt", "light", "text", "muted"]) root.setProperty("--" + k, b[k]);
+  root.setProperty("--logoAccent", b.logoAccent || b.primary);
+  root.setProperty("--logoAccentOnBrand", b.logoAccentOnBrand || b.dark);
   const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const tall = D.h / D.w > 1.5;
   const logo = `<span class="logo"><span class="mark">${esc(b.logoMark)}</span><span>${esc(b.logoText[0])}<span class="t2">${esc(b.logoText[1])}</span></span></span>`;
@@ -25,6 +27,11 @@
       <span class="btn b1"></span><span class="btn b2"></span><span class="btn b3"></span>
       <div class="frame"><div class="screen"><img src="${esc(D.capture)}"></div></div>
     </div></div></div>`;
+  const laptop = (lw, d = .5, bleed = false) => `
+    <div class="laptop${bleed ? " bleed" : ""}" style="--lw:${lw}px"><div class="a-rise" style="--d:${d}s"><div class="a-drift">
+      <div class="lid"><div class="screen-l"><img src="${esc(D.capture)}"></div></div><div class="base"></div>
+    </div></div></div>`;
+  const isLaptop = (s.device || D.device) === "laptop";
   const bullets = (items, icon, d0) => `<ul class="bullets">${items.map((t, i) =>
     `<li class="a" style="--d:${d0 + i * .28}s"><span class="ic">${icon}</span><span>${esc(t)}</span></li>`).join("")}</ul>`;
   const foot = D.footnote && s.layout !== "problem" ? `<div class="foot"><span>${esc(D.footnote)}</span></div>` : "";
@@ -33,18 +40,25 @@
   let theme = "dark", html = "";
   switch (s.layout) {
     case "hero":
-      html = top() + head() + `<div class="stage" style="--pw:${tall ? 720 : 600}px">${phone(tall ? 720 : 600, .55)}</div>`;
+      html = top() + head() + `<div class="stage">${isLaptop ? laptop(tall ? 980 : 940, .55) : phone(tall ? 720 : 600, .55)}</div>`;
       break;
     case "feature": {
       theme = "light";
       const pw = tall ? 700 : 560;
+      const pos = isLaptop
+        ? (i) => i % 2 ? `right:-24px; top:${tall ? 460 : 400}px` : `left:-24px; top:${tall ? 160 : 110}px`
+        : (i) => i % 2 ? `right:-10px; top:${tall ? 520 : 330}px` : `left:-10px; top:${tall ? 260 : 150}px`;
       const chips = (s.chips || []).map((c, i) =>
-        `<div class="chip a-pop" style="--d:${1 + i * .3}s; ${i % 2 ? "right:-10px; top:" + (tall ? 520 : 330) : "left:-10px; top:" + (tall ? 260 : 150)}px"><span class="dot"></span>${esc(c)}</div>`).join("");
-      html = top() + head() + `<div class="stage">${phone(pw, .55)}${chips}</div>`;
+        `<div class="chip a-pop" style="--d:${1 + i * .3}s; ${pos(i)}"><span class="dot"></span>${esc(c)}</div>`).join("");
+      html = top() + head() + `<div class="stage">${isLaptop ? laptop(tall ? 980 : 940, .55) : phone(pw, .55)}${chips}</div>`;
       break;
     }
     case "benefits": {
       const pw = tall ? 520 : 440;
+      if (isLaptop) {
+        html = top() + head() + bullets(s.bullets || [], "✓", .7) + `<div class="stage">${laptop(tall ? 1480 : 1160, .45, true)}</div>`;
+        break;
+      }
       html = top() + head() + `<div class="split" style="--pw:${pw}px">${bullets(s.bullets || [], "✓", .7)}<div style="position:relative">${phone(pw, .45)}</div></div>`;
       break;
     }

@@ -1,0 +1,78 @@
+{
+  "product": "vence360",
+  "notes": "Textos en español basados solo en verifiedFeatures, commercialBenefits y el lema de la landing (frontend/src/app/page.tsx). Vence360 es un MVP no desplegado: se presenta como 'Próximamente'. La escena de problema es copy comercial (hipótesis), no una función. Datos de 'Empresa Demo SAS' (ficticios).",
+  "badge": "Próximamente",
+  "footnote": "Capturas reales de Vence360 · datos ficticios de demostración",
+  "ads": [
+    {
+      "id": "01-hero",
+      "layout": "hero",
+      "eyebrow": "Para empresas en Colombia",
+      "title": "Controla tus vencimientos. Protege tu negocio.",
+      "subtitle": "Contratos, pólizas, licencias, permisos e impuestos en un solo lugar.",
+      "capture": "panel"
+    },
+    {
+      "id": "02-obligaciones",
+      "layout": "feature",
+      "eyebrow": "Todo bajo control",
+      "title": "Cada obligación con su fecha, estado y responsable",
+      "subtitle": "Filtra por estado, categoría o responsable y exporta a CSV.",
+      "capture": "obligaciones",
+      "chips": ["Semáforo de estados", "Responsable asignado"]
+    },
+    {
+      "id": "03-alertas",
+      "layout": "feature",
+      "eyebrow": "Alertas a tiempo",
+      "title": "Avisos antes de que algo se venza",
+      "subtitle": "Por correo y dentro de la app, con escalamiento al suplente.",
+      "capture": "notificaciones",
+      "chips": ["Correo y app", "Escalamiento al suplente"]
+    },
+    {
+      "id": "04-calendario",
+      "layout": "benefits",
+      "eyebrow": "Planifica tus renovaciones",
+      "title": "Tu mes de vencimientos, de un vistazo",
+      "capture": "calendario",
+      "bullets": ["Calendario mensual y vista de lista", "Renovaciones con fecha sugerida", "Importa tus datos desde Excel"]
+    }
+  ],
+  "reel": {
+    "scenes": [
+      {
+        "layout": "problem",
+        "duration": 4.5,
+        "eyebrow": "¿Te ha pasado?",
+        "title": "Se venció una póliza o un permiso y nadie se dio cuenta",
+        "bullets": ["Fechas regadas en hojas de Excel", "Recordatorios por WhatsApp", "Renovaciones a última hora"]
+      },
+      {
+        "layout": "hero",
+        "duration": 5,
+        "device": "phone",
+        "eyebrow": "Presentamos",
+        "title": "Vence360",
+        "subtitle": "Todos los vencimientos de tu empresa en un solo lugar.",
+        "capture": "panel-movil"
+      },
+      {
+        "layout": "benefits",
+        "duration": 5,
+        "eyebrow": "Así funciona",
+        "title": "Te avisa antes de que se venza",
+        "capture": "obligaciones",
+        "bullets": ["Alertas por correo y en la app", "Responsables y suplentes", "Importa tus datos desde Excel"]
+      },
+      {
+        "layout": "cta",
+        "duration": 4.5,
+        "eyebrow": "Muy pronto",
+        "title": "Controla tus vencimientos. Protege tu negocio.",
+        "subtitle": "Síguenos para conocer el lanzamiento."
+      }
+    ]
+  },
+  "caption": "¿Cuántas fechas importantes de tu empresa viven en un Excel o en un recordatorio de WhatsApp? 📅\n\nVence360 reúne contratos, pólizas, licencias, permisos, impuestos y mantenimientos en un solo lugar, con alertas por correo y en la app antes de que algo se venza, responsables asignados y escalamiento al suplente.\n\nCalendario de vencimientos, renovaciones con historial e importación desde Excel.\n\nPróximamente, para empresas en Colombia. Síguenos para conocer el lanzamiento.\n\n#Vence360 #Pymes #Colombia #Contratos #Pólizas #Vencimientos"
+}
