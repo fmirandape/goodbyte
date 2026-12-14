@@ -1,6 +1,6 @@
 # Propuesta: campañas de expectativa (teaser)
 
-Estado: **propuesta, pendiente de aprobación de Farith**. Fecha: 2026-12-14.
+Estado: **aprobada por Farith e implementada** (`npm run marketing:teaser -- --product=<id>`). Fecha: 2026-12-14.
 
 ## Respuestas de Farith (2026-12-13, hora de Colombia)
 - No hay fecha de lanzamiento: la campaña arranca para conseguir el **primer cliente**, así que no lleva cuenta regresiva.
@@ -23,7 +23,7 @@ Luego, el lanzamiento usa las 4 imágenes y el reel que ya existen.
 
 ## Formatos por pieza
 - Feed 1080×1350 (4:5) y historia 1080×1920 (9:16): **8 PNG por producto**.
-- Un reel teaser de 4 escenas (las mismas 4 piezas), 1080×1920, 30 fps, ~12 s (3 s por escena).
+- Un reel teaser de 4 escenas (las mismas 4 piezas), 1080×1920, 30 fps, 15,5 s.
 - Texto para cada publicación (caption.txt).
 
 ## CanchaGo (tono deportivo, cercano)

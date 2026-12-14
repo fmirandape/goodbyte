@@ -106,3 +106,22 @@ h1.long { font-size: 78px; letter-spacing: -2.5px; }
 .a-pop { animation: pop .6s cubic-bezier(.2,.9,.3,1.2) both; animation-delay: var(--d, 0s); }
 .a-drift { animation: drift 6s linear both; }
 .glow { animation: glow 6s ease-in-out both; }
+
+/* Expectativa: pregunta */
+.question .canvas { padding-top: 120px; }
+.qbar { width: 120px; height: 12px; border-radius: 6px; background: var(--primary); margin-bottom: 56px; }
+h1.q { font-size: 104px; line-height: 1.02; }
+.question .sub { font-size: 40px; margin-top: 44px; color: color-mix(in srgb, var(--primary) 55%, #fff); font-weight: 600; }
+
+/* Expectativa: pista */
+.glimpse-wrap { margin-top: 56px; display: flex; justify-content: center; }
+.glimpse { position: relative; flex: none; border-radius: 40px; overflow: hidden; background: #fff;
+  box-shadow: 0 40px 100px rgba(0,0,0,.45), 0 0 0 2px rgba(255,255,255,.08); }
+.glimpse .g-inner, .glimpse .g-blur, .glimpse .g-sharp, .glimpse .g-vignette { position: absolute; inset: 0; }
+.glimpse img { position: absolute; display: block; max-width: none; height: auto; }
+.glimpse .g-blur { filter: blur(var(--blur)) saturate(1.1); transform: scale(1.04); }
+.glimpse .g-sharp { -webkit-mask-image: radial-gradient(ellipse at var(--fx) var(--fy), #000 var(--focus), transparent calc(var(--focus) + 22%));
+  mask-image: radial-gradient(ellipse at var(--fx) var(--fy), #000 var(--focus), transparent calc(var(--focus) + 22%)); }
+.glimpse .g-vignette { background: radial-gradient(ellipse at center, transparent 45%, color-mix(in srgb, var(--dark) 55%, transparent) 100%); }
+.glimpse-wrap + .eyebrow { margin-top: 64px; }
+.cta-wrap .note { margin-top: 36px; font-size: 28px; color: rgba(255,255,255,.85); }
