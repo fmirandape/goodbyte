@@ -14,14 +14,22 @@ export function preview() {
       const base = path.join(OUTPUT_DIR, product, run);
       const rel = (sub: string) => fs.existsSync(path.join(base, sub)) ? fs.readdirSync(path.join(base, sub)).filter((f) => !f.startsWith(".")).sort().map((f) => `${product}/${run}/${sub}/${f}`) : [];
       const imgs = rel("images").filter((f) => f.endsWith(".png"));
-      const scenes = rel("reel").filter((f) => f.endsWith(".png"));
+      // Solo las escenas con el nombre actual (<id>-reel-escena-N); ignora PNG viejos que hayan quedado en la carpeta.
+      const scenes = rel("reel").filter((f) => f.endsWith(".png") && path.basename(f).startsWith(`${product}-reel-escena-`));
       const videos = rel("reel").filter((f) => f.endsWith(".mp4"));
       const caps = rel("captures").filter((f) => f.endsWith(".png"));
+      const teasers = fs.readdirSync(base).filter((d) => /^expectativa(-[a-z0-9-]+)?$/.test(d) && fs.statSync(path.join(base, d)).isDirectory()).sort();
+      const teaserHtml = teasers.map((t) => {
+        const feed = rel(`${t}/feed`).filter((f) => f.endsWith(".png"));
+        const vids = rel(`${t}/reel`).filter((f) => f.endsWith(".mp4"));
+        return `<h3>Campaña de ${esc(t)} (feed 1080×1350 y reel)</h3><div class="grid">${feed.map((f) => `<a href="${f}"><img src="${f}" loading="lazy"></a>`).join("")}${vids.map((f) => `<video src="${f}" controls loop playsinline></video>`).join("")}</div>`;
+      }).join("");
       const capFile = path.join(base, "images/caption.txt");
       const caption = fs.existsSync(capFile) ? fs.readFileSync(capFile, "utf8") : "";
       sections.push(`<section><h2>${esc(product)} <small>${esc(run)}</small></h2>
         ${imgs.length ? `<h3>Imágenes publicitarias (1080×1350)</h3><div class="grid">${imgs.map((f) => `<a href="${f}"><img src="${f}" loading="lazy"></a>`).join("")}</div>` : ""}
         ${videos.length ? `<h3>Reel (1080×1920)</h3><div class="grid">${videos.map((f) => `<video src="${f}" controls loop playsinline></video>`).join("")}${scenes.map((f) => `<a href="${f}"><img src="${f}" loading="lazy"></a>`).join("")}</div>` : ""}
+        ${teaserHtml}
         ${caption ? `<h3>Texto para la publicación</h3><pre>${esc(caption)}</pre>` : ""}
         ${caps.length ? `<details><summary>Capturas (${caps.length})</summary><div class="grid small">${caps.map((f) => `<a href="${f}"><img src="${f}" loading="lazy"></a>`).join("")}</div></details>` : ""}
       </section>`);
