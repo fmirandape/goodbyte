@@ -1,8 +1,8 @@
 {
   "product": "canchago",
   "audience": "dueños de canchas",
-  "notes": "Campaña de expectativa para dueños y emprendedores (Farith, 2026-12-14). Se lanza ya: busca el primer cliente. Sin 'Próximamente'. Llamado: 'Solicita tu prueba' + 'Escríbenos por mensaje directo'; cuando existan las cuentas de Instagram y TikTok, agregar el @ en la pieza 4. Verificado en el prototipo: panel, calendario, finanzas, reserva desde el navegador. El enlace propio de reservas de cada cancha AÚN NO existe en el código, pero Farith decidió ofrecerlo (se construye antes de entregar al primer cliente).",
-  "footnote": "Captura real · datos de demostración",
+  "notes": "Campaña de expectativa para dueños (Farith, 2026-12-14), rehecha con la app real. Se lanza ya: busca el primer cliente. Llamado: 'Prueba gratis 30 días' + 'Escríbenos por mensaje directo'; cuando existan las cuentas de Instagram y TikTok, agregar el @ en la pieza 4.",
+  "footnote": "Capturas reales de CanchaGo · datos de demostración",
   "pieces": [
     {
       "id": "pregunta",
@@ -16,48 +16,48 @@
       "id": "pista-calendario",
       "layout": "glimpse",
       "duration": 4,
-      "capture": "calendario",
+      "capture": "panel-reservas",
       "crop": {
-        "x": 0.04,
-        "y": 0.11,
-        "w": 0.92,
-        "h": 0.4
+        "x": 0.03,
+        "y": 0.37,
+        "w": 0.94,
+        "h": 0.53
       },
-      "blur": 10,
-      "focus": 0.28,
-      "focusX": 0.11,
-      "focusY": 0.6,
+      "blur": 8,
+      "focus": 0.32,
+      "focusX": 0.5,
+      "focusY": 0.2,
       "eyebrow": "Pista 1",
-      "title": "Cada reserva, en su lugar.",
-      "caption": "Pista 1 👀\n\nCada reserva, en su lugar. Sin cruces de horario.\n\nSigue atento: en la próxima publicación te contamos más."
+      "title": "Cada reserva, confirmada y pagada.",
+      "caption": "Pista 1 👀\n\nCada reserva llega confirmada y pagada, con el nombre de tu cliente.\n\nSigue atento: en la próxima publicación te contamos más."
     },
     {
       "id": "pista-panel",
       "layout": "glimpse",
       "duration": 4,
-      "capture": "panel-dueno",
+      "capture": "panel",
       "crop": {
-        "x": 0.04,
-        "y": 0.35,
-        "w": 0.92,
-        "h": 0.33
+        "x": 0.03,
+        "y": 0.17,
+        "w": 0.94,
+        "h": 0.32
       },
       "blur": 6,
       "focus": 0.4,
       "showMark": true,
       "eyebrow": "Pista 2",
       "title": "Tus números, al día.",
-      "caption": "Pista 2 📊\n\nIngresos del día, reservas y ocupación de tus canchas, de un vistazo.\n\n¿Ya adivinas qué viene?"
+      "caption": "Pista 2 📊\n\nReservas e ingresos de hoy y ocupación de la semana, de un vistazo.\n\n¿Ya adivinas qué viene?"
     },
     {
       "id": "revelacion",
       "layout": "cta",
       "duration": 4.5,
-      "title": "Tus clientes reservan solos. Tú lo ves todo.",
-      "subtitle": "Tu propio enlace de reservas y un panel con reservas, calendario e ingresos.",
-      "eyebrow": "Prueba gratis 2 meses",
+      "title": "Tus clientes reservan y pagan solos. Tú lo ves todo.",
+      "subtitle": "Tu propio enlace de reservas y un panel con reservas, ingresos y ocupación.",
+      "eyebrow": "Prueba gratis 30 días",
       "note": "Escríbenos por mensaje directo",
-      "caption": "Te presentamos CanchaGo para dueños de canchas ⚽🏀🎾\n\nComparte tu propio enlace de reservas: tus clientes eligen fecha y hora desde el navegador, sin descargar nada. Tú ves reservas, calendario, ocupación e ingresos en un solo panel.\n\n¿Tienes canchas? Escríbenos por mensaje directo y solicita tu prueba gratis de 2 meses.\n\n#CanchaGo #CanchasSintéticas #Fútbol5 #Pádel"
+      "caption": "Te presentamos CanchaGo para dueños de canchas ⚽🎾🏀\n\nComparte tu propio enlace de reservas: tus clientes ven los turnos libres y reservan y pagan en línea con PSE, Nequi o tarjeta, sin descargar nada. Tú ves reservas, ingresos y ocupación en tu panel.\n\n¿Tienes canchas en Bogotá? Escríbenos por mensaje directo y empieza tu prueba gratis de 30 días.\n\n#CanchaGo #Bogotá #CanchasSintéticas #Fútbol5 #Pádel"
     }
   ]
 }

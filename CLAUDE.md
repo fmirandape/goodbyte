@@ -12,13 +12,13 @@ Workspace central (interno, sin marca corporativa) para conocer, documentar, ges
 ## Productos (ver catálogo para el detalle)
 | id | Nombre | Código | Estado |
 |---|---|---|---|
-| canchago | CanchaGo (en código: GoBall) | Mac: `/Users/farithmiranda/Proyectos/Claude/CanchaGo` · remote `github.com/fmirandape/GoBall` | Prototipo de interfaz, datos simulados |
+| canchago | CanchaGo | `github.com/fmirandape/canchago`, rama `claude/responsive-web-version-FRjyf` (producción: `gh-pages`, canchago.com.co) | MVP en producción (Supabase, Wompi sandbox) |
 | vence360 | Vence360 | `github.com/fmirandape/Vence360` · Mac: `/Users/farithmiranda/Vence360` | MVP completo en código, no desplegado |
 
-Ojo: `github.com/fmirandape/Canchago` NO contiene el código (solo un gitlink vacío).
+**GoBall (Expo) fue una prueba de concepto descartada: no se usa ni se consulta nunca** (Farith, 2026-12-14). Lo hecho con GoBall entre el 13 y el 14 de diciembre quedó reemplazado.
 
 ## Ejecución local
-- CanchaGo: `npx expo start --web --port 8081` → http://localhost:8081
+- CanchaGo: sitio estático. Para capturas se clona en `marketing/.cache/canchago` (o `GOODBYTE_CANCHAGO_DIST`) y el motor lo sirve con datos de demostración simulados; nunca se conecta al Supabase real.
 - Vence360: `cp .env.example .env && docker compose up -d --build` → http://localhost ; datos ficticios: `docker compose exec backend python -m app.cli.seed_demo`
 
 ## Reglas obligatorias
@@ -35,8 +35,8 @@ Ojo: `github.com/fmirandape/Canchago` NO contiene el código (solo un gitlink va
 - Textos por producto: `marketing/campaigns/<id>.json`. Plantillas: `marketing/templates/ad.html` y `ad.css`.
 - Comandos: `npm run products:list|products:scan|marketing:capture|marketing:images|marketing:reels|marketing:all|marketing:preview`.
 - Decisiones de Farith: en la publicidad se usa el nombre **CanchaGo** (no GoBall). La generación oficial corre en su **Mac** (copia del workspace en `~/Proyectos/SaaS/goodbyte`).
-- CanchaGo: se sirve `dist/` ya compilado en solo lectura (su bundle coincide con el código actual). Se evitan las pantallas de bienvenida y perfil porque muestran "GoBall". La imagen 01 y la escena 2 del reel usan `explorar-lista` (filtro Fútbol, desde "Canchas cercanas") para no mostrar la tarjeta destacada cortada de SportZone (decisión de Farith, 2026-12-14).
-- Hallazgos de la app CanchaGo en web: la gráfica semanal del panel del dueño no muestra barras y el precio inferior del detalle de cancha se ve en vertical. No se usan esas zonas en anuncios.
+- CanchaGo: capturas de la app real servida en local. `marketing/engine/src/mock.ts` responde las lecturas de Supabase con `products/demo/canchago-supabase.json` (datos inventados) y bloquea escrituras, Auth, Storage, pagos y Realtime. supabase-js se sirve desde `node_modules` (`routes`). Hora fija 15:30 (`clock`).
+- No mostrar en anuncios las reseñas de `cancha.html` (fijas en el código) ni la etiqueta "REAL" de `buscar.html`.
 
 ## Historial de corridas
 - 2026-12-13 (hora de Colombia): primera corrida en la Mac de CanchaGo, correcta: 7 capturas con fotos reales, 4 imágenes y reel de 17,5 s. Arreglos posteriores: la fecha de la corrida usa la hora local y se fija una vez (antes se usaba UTC y fallaba si se cruzaba la medianoche); el reel se codifica en yuv420p de rango limitado (antes salía como yuvj420p, que algunas redes rechazan).
@@ -52,8 +52,8 @@ Ojo: `github.com/fmirandape/Canchago` NO contiene el código (solo un gitlink va
 - `npm run marketing:teaser -- --product=<id>` → `marketing/output/<id>/<fecha>/expectativa/{feed,historia,reel}` + `textos.md`. Reutiliza las capturas de la corrida (usa `MARKETING_RUN=<fecha>` para apuntar a una corrida existente).
 - Sin fecha de lanzamiento; llamado: "Solicita tu prueba" + "Escríbenos por mensaje directo". Cuando existan las cuentas de Instagram y TikTok, agregar el @ en el campo `note` de la pieza 4.
 - Varias campañas por producto: `<id>-expectativa-<público>.json` → salida en `expectativa-<público>/`; `--campaign=<público>` genera solo una.
-- CanchaGo tiene dos (Farith, 2026-12-14): `duenos` (dueños y emprendedores; se lanza ya, busca el primer cliente) y `jugadores` (reservan desde el navegador sin descargar nada; se lanza con el primer dueño cliente). El enlace propio de reservas de cada cancha **no existe aún en el código**, pero Farith decidió ofrecerlo (hay que construirlo antes del primer cliente).
-- Sin "Próximamente" ni "muy pronto" en ninguna pieza (Farith, 2026-12-14: suena a que no estamos listos). Solo se anuncia lo que ya existe; llamado "Prueba gratis 2 meses" + "Escríbenos por mensaje directo" (la prueba es gratis por 2 meses, Farith 2026-12-14). La expectativa se apoya en lo que el producto hace o hará al entregarlo.
+- CanchaGo tiene dos (Farith, 2026-12-14): `duenos` (dueños y emprendedores; se lanza ya, busca el primer cliente) y `jugadores` (reservan desde el navegador sin descargar nada; se lanza con el primer dueño cliente). El panel real ya muestra "Tu link público"; el enlace corto y la página por dueño se construyen en otro hilo. Farith decidió ofrecerlo.
+- Sin "Próximamente" ni "muy pronto" en ninguna pieza (Farith, 2026-12-14: suena a que no estamos listos). Solo se anuncia lo que ya existe; llamado "Prueba gratis 30 días" en CanchaGo (como la web) y "Prueba gratis 2 meses" en Vence360, + "Escríbenos por mensaje directo" (Farith, 2026-12-14). La expectativa se apoya en lo que el producto hace o hará al entregarlo.
 
 ## Estado del trabajo
 - 2026-12-13: Fases 1 y 2 hechas. Motor implementado; primera entrega de CanchaGo (4 imágenes + reel) en revisión. Vence360 pendiente (requiere Docker + `seed_demo` y `DEMO_PASSWORD`).

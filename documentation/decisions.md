@@ -12,3 +12,10 @@
 | D-08 | 2026-12-13 | La generación oficial corre en la Mac de Farith; el desarrollo y las pruebas del motor se hacen en la nube. | Decidida por Farith |
 | D-09 | 2026-12-13 | Reel animado cuadro a cuadro con Playwright (animaciones CSS controladas por tiempo) y unido con FFmpeg (xfade); 4 escenas, ~17,5 s, sin audio. | Vigente |
 | D-10 | 2026-12-13 | Los textos viven en `marketing/campaigns/<id>.json`, separados de la configuración del producto, y solo usan funciones verificadas. | Vigente |
+
+## D-11 · CanchaGo: usar la app real y descartar GoBall (2026-12-14)
+- Contexto: el descubrimiento tomó por error GoBall (prototipo Expo en la Mac) como CanchaGo.
+- Decisión (Farith): el producto es `fmirandape/canchago`, rama `claude/responsive-web-version-FRjyf`. GoBall no se usa ni se consulta.
+- Capturas: sitio estático servido en local + datos inventados simulando Supabase en Playwright (`marketing/engine/src/mock.ts`). Nada se escribe en producción.
+- Prueba gratis en anuncios de CanchaGo: 30 días (igual que la web).
+

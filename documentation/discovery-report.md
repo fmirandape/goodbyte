@@ -1,5 +1,7 @@
 # Informe de descubrimiento y organización (Fases 1 y 2)
 
+> **Corrección 2026-12-14:** lo dicho aquí sobre CanchaGo describe GoBall, un prototipo Expo descartado. El CanchaGo real es `github.com/fmirandape/canchago` (rama `claude/responsive-web-version-FRjyf`, canchago.com.co): MVP en producción con Supabase y Wompi en sandbox. La ficha vigente es `products/canchago.md`.
+
 Fecha: 2026-12-13. Leyenda: [V] verificado · [S] supuesto · [P] propuesta. Detalle por producto en `products/*.md`.
 
 ## 1. Inventario de productos

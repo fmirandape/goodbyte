@@ -3,7 +3,8 @@ import path from "node:path";
 import { chromium, type Page } from "playwright";
 import type { Product, CaptureAction } from "../catalog.ts";
 import { serveStatic } from "../server.ts";
-import { runDir } from "../paths.ts";
+import { runDir, ROOT } from "../paths.ts";
+import { mockSupabase } from "../mock.ts";
 
 /** Directorio a servir: variable GOODBYTE_<ID>_DIST si existe, si no el de la configuración (${localPath} se reemplaza). */
 function resolveDir(p: Product, dir: string): string {
@@ -15,7 +16,7 @@ function resolveDir(p: Product, dir: string): string {
 async function run(page: Page, base: string, a: CaptureAction, outDir: string, done: string[]) {
   switch (a.do) {
     case "goto": await page.goto(base + (a.path || "/"), { waitUntil: "networkidle" }); break;
-    case "click": await page.getByText(a.text!, { exact: true }).first().click(); break;
+    case "click": await (a.selector ? page.locator(a.selector) : page.getByText(a.text!, { exact: true })).first().click(); break;
     case "fill": {
       let value = a.value || "";
       if (a.valueEnv) {
@@ -70,6 +71,17 @@ export async function capture(p: Product): Promise<string[]> {
     for (const flow of cfg.flows) {
       const vp = flow.viewport || cfg.viewport;
       const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: vp.deviceScaleFactor, locale: "es-CO", timezoneId: "America/Bogota" });
+      for (const r of cfg.routes || []) await ctx.route(r.url, (route) => route.fulfill({ path: path.join(ROOT, r.file) }));
+      for (const b of cfg.block || []) await ctx.route(b, (route) => route.abort("blockedbyclient"));
+      if (cfg.mock?.supabase) {
+        await mockSupabase(ctx, cfg.mock.supabase);
+        const host = new URL(cfg.mock.supabase.url).host;
+        await ctx.routeWebSocket((u) => u.host === host, (ws) => ws.close());
+      }
+      if (cfg.clock) {
+        const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Bogota" }).format(new Date());
+        await ctx.clock.setFixedTime(new Date(`${today}T${cfg.clock}:00-05:00`));
+      }
       const page = await ctx.newPage();
       try {
         for (const a of flow.actions) await run(page, base, a, outDir, done);

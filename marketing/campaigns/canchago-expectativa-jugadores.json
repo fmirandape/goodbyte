@@ -1,7 +1,7 @@
 {
   "product": "canchago",
-  "notes": "Campaña de expectativa para jugadores (Farith, 2026-12-14). Se lanza con el primer dueño cliente: hoy no hay canchas reales para reservar. Sin 'Próximamente'. Verificado: CanchaGo funciona en el navegador y cada cancha tiene su página para reservar sin instalar nada. El enlace propio de cada cancha aún no existe en el código, pero Farith decidió ofrecerlo. Al lanzar, poner el enlace del primer cliente en la pieza 4 (note).",
-  "footnote": "Captura real · datos de demostración",
+  "notes": "Campaña de expectativa para jugadores (Farith, 2026-12-14), rehecha con la app real. Se lanza con el primer dueño cliente. Verificado: cada cancha tiene su página pública (cancha.html) para ver turnos, reservar y pagar en línea sin instalar nada. Al lanzar, poner el enlace del primer cliente en la pieza 4 (note).",
+  "footnote": "Capturas reales de CanchaGo · datos de demostración",
   "pieces": [
     {
       "id": "pregunta",
@@ -12,51 +12,51 @@
       "caption": "¿Otra app más solo para reservar una cancha? 📲🙄\n\nDescargar, registrarte, actualizar… Algo está por cambiar.\n\n#Fútbol5 #Pádel #Basketball #Canchas"
     },
     {
-      "id": "pista-horarios",
+      "id": "pista-turnos",
       "layout": "glimpse",
       "duration": 4,
-      "capture": "reserva-horario",
+      "capture": "cancha-turnos",
       "crop": {
-        "x": 0,
-        "y": 0.44,
-        "w": 0.75,
-        "h": 0.3
+        "x": 0.03,
+        "y": 0.27,
+        "w": 0.94,
+        "h": 0.42
       },
-      "blur": 12,
-      "focus": 0.22,
+      "blur": 10,
+      "focus": 0.26,
       "eyebrow": "Pista 1",
-      "title": "Tu horario. Tu cancha.",
-      "caption": "Pista 1 👀\n\nTu horario. Tu cancha. Sin llamadas y sin descargar nada.\n\nSigue atento: en la próxima publicación te contamos más.",
-      "focusX": 0.2,
-      "focusY": 0.6
+      "title": "Mira los turnos libres.",
+      "caption": "Pista 1 👀\n\nMira los turnos libres de tu cancha sin llamar a nadie.\n\nSigue atento: en la próxima publicación te contamos más.",
+      "focusX": 0.75,
+      "focusY": 0.88
     },
     {
-      "id": "pista-reserva",
+      "id": "pista-pago",
       "layout": "glimpse",
       "duration": 4,
-      "capture": "mis-reservas",
+      "capture": "cancha-reserva",
       "crop": {
-        "x": 0.04,
-        "y": 0.16,
-        "w": 0.92,
-        "h": 0.34
+        "x": 0.03,
+        "y": 0.76,
+        "w": 0.94,
+        "h": 0.14
       },
       "blur": 6,
-      "focus": 0.4,
+      "focus": 0.45,
       "showMark": true,
       "eyebrow": "Pista 2",
-      "title": "Reservar va a ser así de simple.",
-      "caption": "Pista 2 ✅\n\nReserva confirmada, con tu código QR listo para llegar a jugar.\n\n¿Ya adivinas qué viene?"
+      "title": "Reserva y paga en el mismo paso.",
+      "caption": "Pista 2 ✅\n\nReserva y paga con PSE, Nequi o tarjeta. Tu turno queda listo con su código.\n\n¿Ya adivinas qué viene?"
     },
     {
       "id": "revelacion",
       "layout": "cta",
       "duration": 4.5,
       "title": "Busca tu cancha y resérvala desde el navegador",
-      "subtitle": "Entra al enlace de tu cancha, elige fecha y hora, y listo. Sin descargar nada.",
+      "subtitle": "Elige el turno, paga en línea y recibe tu código de reserva. Sin descargar nada.",
       "eyebrow": "Reserva sin apps",
       "note": "Pídele a tu cancha su enlace de CanchaGo",
-      "caption": "Te presentamos CanchaGo ⚽🏀🎾\n\nEntra al enlace de reservas de tu cancha, elige fecha, hora y duración, y recibe tu reserva con código QR. Todo desde el navegador, sin descargar ninguna app.\n\n¿Tu cancha aún no lo tiene? Pídeselo o escríbenos por mensaje directo.\n\n#CanchaGo #Fútbol5 #Pádel #Basketball"
+      "caption": "Te presentamos CanchaGo ⚽🎾🏀\n\nEntra al enlace de tu cancha, mira los turnos libres, reserva y paga con PSE, Nequi o tarjeta. Recibes tu código de reserva. Todo desde el navegador, sin descargar ninguna app.\n\n¿Tu cancha aún no lo tiene? Pídeselo o escríbenos por mensaje directo.\n\n#CanchaGo #Bogotá #Fútbol5 #Pádel"
     }
   ],
   "audience": "jugadores"

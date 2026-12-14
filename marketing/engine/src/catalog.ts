@@ -1,12 +1,15 @@
 import fs from "node:fs";
 import path from "node:path";
 import { PRODUCTS_DIR } from "./paths.ts";
+import type { SupabaseMock } from "./mock.ts";
 
 export interface CaptureAction {
   /** goto: navega a una ruta · click: clic en texto visible · fill: escribe en un placeholder · wait: espera ms · shot: captura · scroll: rueda del ratón · scrollTo: deja el texto arriba (y = margen) */
   do: "goto" | "click" | "fill" | "wait" | "shot" | "scroll" | "scrollTo";
   path?: string;
   text?: string;
+  /** click: selector CSS (alternativa a text) */
+  selector?: string;
   placeholder?: string;
   /** fill: campo por su etiqueta visible (alternativa a placeholder) */
   label?: string;
@@ -23,6 +26,14 @@ export interface CaptureConfig {
   serve: { type: "static"; dir: string; port?: number } | { type: "url"; baseUrl: string };
   viewport: { width: number; height: number; deviceScaleFactor: number };
   device: "phone" | "laptop";
+  /** Sirve un archivo local (ruta desde la raíz del workspace) en lugar de una URL externa, p. ej. librerías de un CDN. */
+  routes?: { url: string; file: string }[];
+  /** Bloquea por completo estas URLs (patrones glob de Playwright), p. ej. analítica o mapas. */
+  block?: string[];
+  /** Hora local fija (America/Bogota, "HH:MM") para que "hoy" y los turnos pasados salgan igual en cada corrida. */
+  clock?: string;
+  /** Datos de demostración en lugar del backend real (ver src/mock.ts). */
+  mock?: { supabase?: SupabaseMock };
   flows: { name: string; actions: CaptureAction[]; viewport?: { width: number; height: number; deviceScaleFactor: number } }[];
 }
 
