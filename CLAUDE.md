@@ -53,7 +53,7 @@ Ojo: `github.com/fmirandape/Canchago` NO contiene el código (solo un gitlink va
 - Sin fecha de lanzamiento; llamado: "Solicita tu prueba" + "Escríbenos por mensaje directo". Cuando existan las cuentas de Instagram y TikTok, agregar el @ en el campo `note` de la pieza 4.
 - Varias campañas por producto: `<id>-expectativa-<público>.json` → salida en `expectativa-<público>/`; `--campaign=<público>` genera solo una.
 - CanchaGo tiene dos (Farith, 2026-12-14): `duenos` (dueños y emprendedores; se lanza ya, busca el primer cliente) y `jugadores` (reservan desde el navegador sin descargar nada; se lanza con el primer dueño cliente). El enlace propio de reservas de cada cancha **no existe aún en el código**, pero Farith decidió ofrecerlo (hay que construirlo antes del primer cliente).
-- Sin "Próximamente" ni "muy pronto" en ninguna pieza (Farith, 2026-12-14: suena a que no estamos listos). Solo se anuncia lo que ya existe; llamado "Solicita tu prueba" + "Escríbenos por mensaje directo". La expectativa se apoya en lo que el producto hace o hará al entregarlo.
+- Sin "Próximamente" ni "muy pronto" en ninguna pieza (Farith, 2026-12-14: suena a que no estamos listos). Solo se anuncia lo que ya existe; llamado "Prueba gratis 2 meses" + "Escríbenos por mensaje directo" (la prueba es gratis por 2 meses, Farith 2026-12-14). La expectativa se apoya en lo que el producto hace o hará al entregarlo.
 
 ## Estado del trabajo
 - 2026-12-13: Fases 1 y 2 hechas. Motor implementado; primera entrega de CanchaGo (4 imágenes + reel) en revisión. Vence360 pendiente (requiere Docker + `seed_demo` y `DEMO_PASSWORD`).

@@ -1,6 +1,6 @@
 {
   "product": "canchago",
-  "notes": "Textos en español basados solo en verifiedFeatures de products/canchago.json. Sin 'Próximamente' (Farith, 2026-12-14): llamado 'Solicita tu prueba' + 'Escríbenos por mensaje directo'; el enlace propio de reservas de cada cancha se ofrece aunque aún no está en el código (decisión de Farith). La escena de problema es copy comercial (hipótesis), no una función.",
+  "notes": "Textos en español basados solo en verifiedFeatures de products/canchago.json. Sin 'Próximamente' (Farith, 2026-12-14): llamado 'Prueba gratis 2 meses' (Farith: la prueba es gratis por 2 meses) + 'Escríbenos por mensaje directo'; el enlace propio de reservas de cada cancha se ofrece aunque aún no está en el código (decisión de Farith). La escena de problema es copy comercial (hipótesis), no una función.",
   "footnote": "Capturas reales del prototipo · datos de demostración",
   "ads": [
     {
@@ -84,11 +84,11 @@
       {
         "layout": "cta",
         "duration": 4.5,
-        "eyebrow": "Solicita tu prueba",
+        "eyebrow": "Prueba gratis 2 meses",
         "title": "Tu próxima cancha, a un toque",
         "subtitle": "¿Tienes canchas? Escríbenos por mensaje directo."
       }
     ]
   },
-  "caption": "Armar el partido es fácil. Encontrar cancha libre, no tanto. ⚽🏀🎾\n\nCanchaGo te deja buscar canchas de fútbol, basketball y pádel, elegir fecha, hora y duración, y tener tu reserva con código QR.\n\n¿Tienes canchas? Comparte tu propio enlace de reservas y mira reservas, calendario e ingresos en un panel.\n\nEscríbenos por mensaje directo y solicita tu prueba.\n\n#CanchaGo #Fútbol5 #Pádel #Basketball #ReservaDeCanchas"
+  "caption": "Armar el partido es fácil. Encontrar cancha libre, no tanto. ⚽🏀🎾\n\nCanchaGo te deja buscar canchas de fútbol, basketball y pádel, elegir fecha, hora y duración, y tener tu reserva con código QR.\n\n¿Tienes canchas? Comparte tu propio enlace de reservas y mira reservas, calendario e ingresos en un panel.\n\nEscríbenos por mensaje directo y solicita tu prueba gratis de 2 meses.\n\n#CanchaGo #Fútbol5 #Pádel #Basketball #ReservaDeCanchas"
 }
