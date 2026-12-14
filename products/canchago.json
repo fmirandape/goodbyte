@@ -198,6 +198,47 @@
           ]
         },
         {
+          "name": "jugador-lista",
+          "actions": [
+            {
+              "do": "goto",
+              "path": "/login?mode=user"
+            },
+            {
+              "do": "fill",
+              "placeholder": "tu@email.com",
+              "value": "demo@canchago.example"
+            },
+            {
+              "do": "fill",
+              "placeholder": "••••••••",
+              "value": "demo-ficticia"
+            },
+            {
+              "do": "click",
+              "text": "Iniciar Sesión"
+            },
+            {
+              "do": "wait",
+              "ms": 1800
+            },
+            {
+              "do": "click",
+              "text": "Fútbol"
+            },
+            {
+              "do": "scrollTo",
+              "text": "Canchas cercanas",
+              "y": 68
+            },
+            {
+              "do": "shot",
+              "name": "explorar-lista",
+              "ms": 1500
+            }
+          ]
+        },
+        {
           "name": "reservas",
           "actions": [
             {
@@ -273,7 +314,7 @@
         }
       ]
     },
-    "captureNotes": "Se sirve la exportación web ya compilada (dist/) en modo solo lectura; su bundle coincide con el código actual (entry-7a1242...). Datos ficticios embebidos en data/courts.ts. Evitar pantallas de bienvenida y perfil: muestran el nombre GoBall."
+    "captureNotes": "Se sirve la exportación web ya compilada (dist/) en modo solo lectura; su bundle coincide con el código actual (entry-7a1242...). Datos ficticios embebidos en data/courts.ts. Evitar pantallas de bienvenida y perfil: muestran el nombre GoBall. 'explorar-lista' filtra por Fútbol y parte desde 'Canchas cercanas' para no mostrar la tarjeta destacada cortada a la derecha (decisión de Farith, 2026-12-14)."
   },
   "lastReviewed": "2026-12-13",
   "sources": [
