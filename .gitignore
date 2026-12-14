@@ -1,3 +1,5 @@
 node_modules/
 marketing/.cache/
 .env
+marketing/output/*
+!marketing/output/.gitkeep

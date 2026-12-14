@@ -6,7 +6,7 @@ Lee este archivo al empezar cualquier sesión. Mantenlo actualizado cuando cambi
 Workspace central (interno, sin marca corporativa) para conocer, documentar, gestionar y promocionar las apps SaaS de GoodByte. No es un portal ni un CRM.
 
 ## Ubicación
-- Workspace: `/mnt/project-files/goodbyte/` (carpeta compartida del proyecto en Claude) y copia de trabajo en la Mac de Farith: `~/Proyectos/SaaS/goodbyte`. Aún no es un repositorio git (D-05 sin respuesta).
+- Workspace: `/mnt/project-files/goodbyte/` (carpeta compartida del proyecto en Claude) y copia de trabajo en la Mac de Farith: `~/Proyectos/SaaS/goodbyte`. Repositorio privado: `github.com/fmirandape/goodbyte` (rama `main`). `marketing/output/` no se versiona salvo `.gitkeep`.
 - Catálogo: `products/catalog.json` → un archivo `products/<id>.json` por producto + ficha `products/<id>.md`.
 
 ## Productos (ver catálogo para el detalle)
