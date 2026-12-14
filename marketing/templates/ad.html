@@ -40,7 +40,7 @@
   let theme = "dark", html = "";
   switch (s.layout) {
     case "hero":
-      html = top() + head() + `<div class="stage">${isLaptop ? laptop(tall ? 980 : 940, .55) : phone(tall ? 720 : 600, .55)}</div>`;
+      html = top() + head() + `<div class="stage"${isLaptop && tall ? ' style="margin-top:120px"' : ""}>${isLaptop ? laptop(tall ? 1500 : 940, .55, tall) : phone(tall ? 720 : 600, .55)}</div>`;
       break;
     case "feature": {
       theme = "light";

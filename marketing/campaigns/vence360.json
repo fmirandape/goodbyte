@@ -19,7 +19,10 @@
       "title": "Cada obligación con su fecha, estado y responsable",
       "subtitle": "Filtra por estado, categoría o responsable y exporta a CSV.",
       "capture": "obligaciones",
-      "chips": ["Semáforo de estados", "Responsable asignado"]
+      "chips": [
+        "Semáforo de estados",
+        "Responsable asignado"
+      ]
     },
     {
       "id": "03-alertas",
@@ -28,7 +31,10 @@
       "title": "Avisos antes de que algo se venza",
       "subtitle": "Por correo y dentro de la app, con escalamiento al suplente.",
       "capture": "notificaciones",
-      "chips": ["Correo y app", "Escalamiento al suplente"]
+      "chips": [
+        "Correo y app",
+        "Escalamiento al suplente"
+      ]
     },
     {
       "id": "04-calendario",
@@ -36,7 +42,11 @@
       "eyebrow": "Planifica tus renovaciones",
       "title": "Tu mes de vencimientos, de un vistazo",
       "capture": "calendario",
-      "bullets": ["Calendario mensual y vista de lista", "Renovaciones con fecha sugerida", "Importa tus datos desde Excel"]
+      "bullets": [
+        "Calendario mensual y vista de lista",
+        "Renovaciones con fecha sugerida",
+        "Importa tus datos desde Excel"
+      ]
     }
   ],
   "reel": {
@@ -46,16 +56,20 @@
         "duration": 4.5,
         "eyebrow": "¿Te ha pasado?",
         "title": "Se venció una póliza o un permiso y nadie se dio cuenta",
-        "bullets": ["Fechas regadas en hojas de Excel", "Recordatorios por WhatsApp", "Renovaciones a última hora"]
+        "bullets": [
+          "Fechas regadas en hojas de Excel",
+          "Recordatorios por WhatsApp",
+          "Renovaciones a última hora"
+        ]
       },
       {
         "layout": "hero",
         "duration": 5,
-        "device": "phone",
+        "device": "laptop",
         "eyebrow": "Presentamos",
         "title": "Vence360",
         "subtitle": "Todos los vencimientos de tu empresa en un solo lugar.",
-        "capture": "panel-movil"
+        "capture": "panel"
       },
       {
         "layout": "benefits",
@@ -63,7 +77,11 @@
         "eyebrow": "Así funciona",
         "title": "Te avisa antes de que se venza",
         "capture": "obligaciones",
-        "bullets": ["Alertas por correo y en la app", "Responsables y suplentes", "Importa tus datos desde Excel"]
+        "bullets": [
+          "Alertas por correo y en la app",
+          "Responsables y suplentes",
+          "Importa tus datos desde Excel"
+        ]
       },
       {
         "layout": "cta",

@@ -44,7 +44,7 @@ Ojo: `github.com/fmirandape/Canchago` NO contiene el código (solo un gitlink va
 ## Vence360 en el motor
 - Capturas contra el stack de Docker con "Empresa Demo SAS" (`seed_demo`). URL por defecto http://localhost; se cambia con `GOODBYTE_VENCE360_URL`. La contraseña demo va en `VENCE360_DEMO_PASSWORD` (nunca en archivos).
 - Para no tocar el repo de Vence360, el stack se levanta desde un clon en `marketing/.cache/vence360` (ignorado por git) con su propio `.env` y puerto 8360.
-- Escritorio 1280x800 @2x (marco de laptop) para anuncios; móvil 390x844 @3x para la escena 2 del reel.
+- Escritorio 1280x800 @2x (marco de laptop) para anuncios y reel. La captura móvil (`panel-movil`) existe pero no se usa: la escena 2 pasó a escritorio porque en móvil la cifra se desborda (decisión de Farith, 2026-12-14).
 - Hallazgo: en móvil, la tarjeta "Valor estimado que vence en 90 días" del tablero se desborda con cifras grandes.
 
 ## Estado del trabajo
