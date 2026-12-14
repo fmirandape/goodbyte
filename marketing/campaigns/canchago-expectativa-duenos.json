@@ -1,7 +1,7 @@
 {
   "product": "canchago",
   "audience": "dueños de canchas",
-  "notes": "Campaña de expectativa para dueños y emprendedores (Farith, 2026-12-14). Se lanza ya: busca el primer cliente. Llamado: pedir demo por mensaje directo; cuando existan las cuentas de Instagram y TikTok, agregar el @ en la pieza 4. Verificado en el prototipo: panel con ingresos, reservas de hoy y ocupación; calendario de reservas; finanzas. El enlace propio de reservas de cada cancha NO existe aún: va como 'muy pronto' (decisión de Farith).",
+  "notes": "Campaña de expectativa para dueños y emprendedores (Farith, 2026-12-14). Se lanza ya: busca el primer cliente. Sin 'Próximamente'. Llamado: 'Solicita tu prueba' + 'Escríbenos por mensaje directo'; cuando existan las cuentas de Instagram y TikTok, agregar el @ en la pieza 4. Verificado en el prototipo: panel, calendario, finanzas, reserva desde el navegador. El enlace propio de reservas de cada cancha AÚN NO existe en el código, pero Farith decidió ofrecerlo (se construye antes de entregar al primer cliente).",
   "footnote": "Captura real · datos de demostración",
   "pieces": [
     {
@@ -54,10 +54,10 @@
       "layout": "cta",
       "duration": 4.5,
       "title": "Tus clientes reservan solos. Tú lo ves todo.",
-      "subtitle": "Reservas, calendario e ingresos en un solo panel. Y muy pronto, tu propio enlace de reservas.",
-      "eyebrow": "Pide una demo",
+      "subtitle": "Tu propio enlace de reservas y un panel con reservas, calendario e ingresos.",
+      "eyebrow": "Solicita tu prueba",
       "note": "Escríbenos por mensaje directo",
-      "caption": "Te presentamos CanchaGo para dueños de canchas ⚽🏀🎾\n\nTus clientes reservan desde el navegador, sin descargar nada, y tú ves reservas, calendario, ocupación e ingresos en un solo panel. Muy pronto: tu propio enlace de reservas para compartir con tus clientes.\n\n¿Tienes canchas? Pide una demo por mensaje directo.\n\n#CanchaGo #CanchasSintéticas #Fútbol5 #Pádel"
+      "caption": "Te presentamos CanchaGo para dueños de canchas ⚽🏀🎾\n\nComparte tu propio enlace de reservas: tus clientes eligen fecha y hora desde el navegador, sin descargar nada. Tú ves reservas, calendario, ocupación e ingresos en un solo panel.\n\n¿Tienes canchas? Escríbenos por mensaje directo y solicita tu prueba.\n\n#CanchaGo #CanchasSintéticas #Fútbol5 #Pádel"
     }
   ]
 }

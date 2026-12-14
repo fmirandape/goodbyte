@@ -1,6 +1,6 @@
 {
   "product": "canchago",
-  "notes": "Campaña de expectativa para jugadores (Farith, 2026-12-14). Se lanza con el primer dueño cliente: hoy no hay canchas reales para reservar. Verificado: CanchaGo funciona en el navegador y cada cancha tiene su página para reservar sin instalar nada. El enlace propio de cada cancha es 'Próximamente' (decisión de Farith); al lanzar, poner el enlace del primer cliente en la pieza 4 (note).",
+  "notes": "Campaña de expectativa para jugadores (Farith, 2026-12-14). Se lanza con el primer dueño cliente: hoy no hay canchas reales para reservar. Sin 'Próximamente'. Verificado: CanchaGo funciona en el navegador y cada cancha tiene su página para reservar sin instalar nada. El enlace propio de cada cancha aún no existe en el código, pero Farith decidió ofrecerlo. Al lanzar, poner el enlace del primer cliente en la pieza 4 (note).",
   "footnote": "Captura real · datos de demostración",
   "pieces": [
     {
@@ -53,10 +53,10 @@
       "layout": "cta",
       "duration": 4.5,
       "title": "Busca tu cancha y resérvala desde el navegador",
-      "subtitle": "Sin descargar nada. Muy pronto, desde el enlace de reservas de tu cancha.",
-      "eyebrow": "Próximamente",
-      "note": "Pregúntale a tu cancha por CanchaGo",
-      "caption": "Te presentamos CanchaGo ⚽🏀🎾\n\nBusca tu cancha de fútbol, basketball o pádel, elige fecha, hora y duración, y recibe tu reserva con código QR. Todo desde el navegador, sin descargar ninguna app.\n\nMuy pronto: el enlace de reservas de tu cancha favorita.\n\n#CanchaGo #Fútbol5 #Pádel #Basketball"
+      "subtitle": "Entra al enlace de tu cancha, elige fecha y hora, y listo. Sin descargar nada.",
+      "eyebrow": "Reserva sin apps",
+      "note": "Pídele a tu cancha su enlace de CanchaGo",
+      "caption": "Te presentamos CanchaGo ⚽🏀🎾\n\nEntra al enlace de reservas de tu cancha, elige fecha, hora y duración, y recibe tu reserva con código QR. Todo desde el navegador, sin descargar ninguna app.\n\n¿Tu cancha aún no lo tiene? Pídeselo o escríbenos por mensaje directo.\n\n#CanchaGo #Fútbol5 #Pádel #Basketball"
     }
   ],
   "audience": "jugadores"
