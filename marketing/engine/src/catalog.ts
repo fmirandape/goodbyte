@@ -3,8 +3,8 @@ import path from "node:path";
 import { PRODUCTS_DIR } from "./paths.ts";
 
 export interface CaptureAction {
-  /** goto: navega a una ruta · click: clic en texto visible · fill: escribe en un placeholder · wait: espera ms · shot: captura */
-  do: "goto" | "click" | "fill" | "wait" | "shot" | "scroll";
+  /** goto: navega a una ruta · click: clic en texto visible · fill: escribe en un placeholder · wait: espera ms · shot: captura · scroll: rueda del ratón · scrollTo: deja el texto arriba (y = margen) */
+  do: "goto" | "click" | "fill" | "wait" | "shot" | "scroll" | "scrollTo";
   path?: string;
   text?: string;
   placeholder?: string;

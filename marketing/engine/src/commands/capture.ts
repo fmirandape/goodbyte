@@ -18,7 +18,17 @@ async function run(page: Page, base: string, a: CaptureAction, outDir: string, d
     case "click": await page.getByText(a.text!, { exact: true }).first().click(); break;
     case "fill": await page.getByPlaceholder(a.placeholder!).first().fill(a.value || ""); break;
     case "wait": await page.waitForTimeout(a.ms ?? 1000); break;
-    case "scroll": await page.mouse.wheel(0, a.y ?? 400); break;
+    case "scroll": await page.mouse.wheel(0, a.y ?? 400); await page.waitForTimeout(400); break;
+    case "scrollTo":
+      // Desplaza la pantalla hasta que el texto quede arriba (recorta lo anterior sin alterar la interfaz).
+      await page.getByText(a.text!, { exact: true }).first().evaluate((el, off) => {
+        el.scrollIntoView({ block: "start" });
+        let n: HTMLElement | null = el.parentElement;
+        while (n && n.scrollHeight <= n.clientHeight) n = n.parentElement;
+        if (n) n.scrollTop -= off;
+      }, a.y ?? 0);
+      await page.waitForTimeout(500);
+      break;
     case "shot": {
       await page.waitForLoadState("networkidle").catch(() => {});
       await page.waitForTimeout(a.ms ?? 800);

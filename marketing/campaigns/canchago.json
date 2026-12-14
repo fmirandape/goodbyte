@@ -10,7 +10,7 @@
       "eyebrow": "Fútbol · Basketball · Pádel",
       "title": "Reserva tu cancha en segundos",
       "subtitle": "Busca, elige tu horario y listo. Todo desde el celular.",
-      "capture": "explorar"
+      "capture": "explorar-lista"
     },
     {
       "id": "02-horarios",
@@ -19,7 +19,10 @@
       "title": "Fecha, hora y duración en una sola pantalla",
       "subtitle": "Ves los horarios disponibles y el total antes de confirmar.",
       "capture": "reserva-horario",
-      "chips": ["Horarios disponibles", "Precio por hora"]
+      "chips": [
+        "Horarios disponibles",
+        "Precio por hora"
+      ]
     },
     {
       "id": "03-reservas",
@@ -28,7 +31,10 @@
       "title": "Tus reservas, siempre a mano",
       "subtitle": "Consulta tus partidos activos, tu código QR y cancela si lo necesitas.",
       "capture": "mis-reservas",
-      "chips": ["Código QR", "Cancelación"]
+      "chips": [
+        "Código QR",
+        "Cancelación"
+      ]
     },
     {
       "id": "04-duenos",
@@ -36,7 +42,11 @@
       "eyebrow": "Para dueños de canchas",
       "title": "Tu negocio en un panel",
       "capture": "finanzas",
-      "bullets": ["Reservas del día y calendario", "Ingresos por día, semana y mes", "Ingresos por deporte"]
+      "bullets": [
+        "Reservas del día y calendario",
+        "Ingresos por día, semana y mes",
+        "Ingresos por deporte"
+      ]
     }
   ],
   "reel": {
@@ -46,7 +56,11 @@
         "duration": 4.5,
         "eyebrow": "¿Te ha pasado?",
         "title": "Armas el partido… y no encuentras cancha libre",
-        "bullets": ["Llamar a varias canchas", "Preguntar horarios uno por uno", "Confirmar por mensaje"]
+        "bullets": [
+          "Llamar a varias canchas",
+          "Preguntar horarios uno por uno",
+          "Confirmar por mensaje"
+        ]
       },
       {
         "layout": "hero",
@@ -54,7 +68,7 @@
         "eyebrow": "Presentamos",
         "title": "CanchaGo",
         "subtitle": "Encuentra y reserva canchas de fútbol, basketball y pádel.",
-        "capture": "explorar"
+        "capture": "explorar-lista"
       },
       {
         "layout": "benefits",
@@ -62,7 +76,11 @@
         "eyebrow": "Así de simple",
         "title": "Reserva en pocos pasos",
         "capture": "reserva-horario",
-        "bullets": ["Busca por deporte", "Elige fecha, hora y duración", "Recibe tu código QR"]
+        "bullets": [
+          "Busca por deporte",
+          "Elige fecha, hora y duración",
+          "Recibe tu código QR"
+        ]
       },
       {
         "layout": "cta",

@@ -35,7 +35,7 @@ Ojo: `github.com/fmirandape/Canchago` NO contiene el código (solo un gitlink va
 - Textos por producto: `marketing/campaigns/<id>.json`. Plantillas: `marketing/templates/ad.html` y `ad.css`.
 - Comandos: `npm run products:list|products:scan|marketing:capture|marketing:images|marketing:reels|marketing:all|marketing:preview`.
 - Decisiones de Farith: en la publicidad se usa el nombre **CanchaGo** (no GoBall). La generación oficial corre en su **Mac** (copia del workspace en `~/Proyectos/SaaS/goodbyte`).
-- CanchaGo: se sirve `dist/` ya compilado en solo lectura (su bundle coincide con el código actual). Se evitan las pantallas de bienvenida y perfil porque muestran "GoBall". CanchaGo se comunica como "Próximamente".
+- CanchaGo: se sirve `dist/` ya compilado en solo lectura (su bundle coincide con el código actual). Se evitan las pantallas de bienvenida y perfil porque muestran "GoBall". La imagen 01 y la escena 2 del reel usan `explorar-lista` (filtro Fútbol, desde "Canchas cercanas") para no mostrar la tarjeta destacada cortada de SportZone (decisión de Farith, 2026-12-14). CanchaGo se comunica como "Próximamente".
 - Hallazgos de la app CanchaGo en web: la gráfica semanal del panel del dueño no muestra barras y el precio inferior del detalle de cancha se ve en vertical. No se usan esas zonas en anuncios.
 
 ## Historial de corridas
