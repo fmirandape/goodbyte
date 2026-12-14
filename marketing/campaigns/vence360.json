@@ -1,6 +1,6 @@
 {
   "product": "vence360",
-  "notes": "Textos en español basados solo en verifiedFeatures, commercialBenefits y el lema de la landing (frontend/src/app/page.tsx). Sin 'Próximamente' (Farith, 2026-12-14): llamado 'Solicita tu prueba' + 'Escríbenos por mensaje directo'. La escena de problema es copy comercial (hipótesis), no una función. Datos de 'Empresa Demo SAS' (ficticios).",
+  "notes": "Textos en español basados solo en verifiedFeatures, commercialBenefits y el lema de la landing (frontend/src/app/page.tsx). Sin 'Próximamente' (Farith, 2026-12-14): llamado 'Prueba gratis 2 meses' (Farith: la prueba es gratis por 2 meses) + 'Escríbenos por mensaje directo'. La escena de problema es copy comercial (hipótesis), no una función. Datos de 'Empresa Demo SAS' (ficticios).",
   "footnote": "Capturas reales de Vence360 · datos ficticios de demostración",
   "ads": [
     {
@@ -85,11 +85,11 @@
       {
         "layout": "cta",
         "duration": 4.5,
-        "eyebrow": "Solicita tu prueba",
+        "eyebrow": "Prueba gratis 2 meses",
         "title": "Controla tus vencimientos. Protege tu negocio.",
         "subtitle": "Escríbenos por mensaje directo."
       }
     ]
   },
-  "caption": "¿Cuántas fechas importantes de tu empresa viven en un Excel o en un recordatorio de WhatsApp? 📅\n\nVence360 reúne contratos, pólizas, licencias, permisos, impuestos y mantenimientos en un solo lugar, con alertas por correo y en la app antes de que algo se venza, responsables asignados y escalamiento al suplente.\n\nCalendario de vencimientos, renovaciones con historial e importación desde Excel.\n\nPara empresas en Colombia. Escríbenos por mensaje directo y solicita tu prueba.\n\n#Vence360 #Pymes #Colombia #Contratos #Pólizas #Vencimientos"
+  "caption": "¿Cuántas fechas importantes de tu empresa viven en un Excel o en un recordatorio de WhatsApp? 📅\n\nVence360 reúne contratos, pólizas, licencias, permisos, impuestos y mantenimientos en un solo lugar, con alertas por correo y en la app antes de que algo se venza, responsables asignados y escalamiento al suplente.\n\nCalendario de vencimientos, renovaciones con historial e importación desde Excel.\n\nPara empresas en Colombia. Escríbenos por mensaje directo y solicita tu prueba gratis de 2 meses.\n\n#Vence360 #Pymes #Colombia #Contratos #Pólizas #Vencimientos"
 }
