@@ -10,6 +10,7 @@
     "marketing:capture": "tsx marketing/engine/src/cli.ts marketing:capture",
     "marketing:images": "tsx marketing/engine/src/cli.ts marketing:images",
     "marketing:reels": "tsx marketing/engine/src/cli.ts marketing:reels",
+    "marketing:teaser": "tsx marketing/engine/src/cli.ts marketing:teaser",
     "marketing:all": "tsx marketing/engine/src/cli.ts marketing:all",
     "marketing:preview": "tsx marketing/engine/src/cli.ts marketing:preview",
     "setup": "playwright install chromium",

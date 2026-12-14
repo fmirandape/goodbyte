@@ -9,13 +9,23 @@ import { ROOT, TEMPLATES_DIR } from "./paths.ts";
 const require = createRequire(import.meta.url);
 
 export interface SceneData {
-  layout: "hero" | "feature" | "benefits" | "problem" | "cta";
+  layout: "hero" | "feature" | "benefits" | "problem" | "cta" | "question" | "glimpse";
+  /** glimpse: zona de la captura (fracciones 0-1), desenfoque en px y tamaño de la zona nítida (0-1). */
+  crop?: { x: number; y: number; w: number; h: number }; blur?: number; focus?: number; focusX?: number; focusY?: number; showMark?: boolean;
+  /** cta: texto pequeño bajo el botón. */
+  note?: string;
   /** Marco del dispositivo para la captura: teléfono (por defecto) o laptop. */
   device?: "phone" | "laptop";
   eyebrow?: string; title: string; subtitle?: string; capture?: string; chips?: string[]; bullets?: string[]; duration?: number;
 }
 
 export interface RenderInput { brand: Brand; scene: SceneData; w: number; h: number; capturePath?: string; badge?: string; footnote?: string; device?: "phone" | "laptop" }
+
+/** Ancho y alto de un PNG (cabecera IHDR). */
+function pngSize(file: string): { w: number; h: number } {
+  const b = fs.readFileSync(file).subarray(16, 24);
+  return { w: b.readUInt32BE(0), h: b.readUInt32BE(4) };
+}
 
 function fontUrl(): string {
   const pkg = path.dirname(require.resolve("@fontsource-variable/inter/package.json"));
@@ -29,7 +39,7 @@ export function buildHtml(input: RenderInput, name: string): string {
   const cssOut = path.join(cacheDir, "ad.css");
   const css = fs.readFileSync(path.join(TEMPLATES_DIR, "ad.css"), "utf8").replace("{{FONT_URL}}", fontUrl());
   fs.writeFileSync(cssOut, css);
-  const data = { ...input, capture: input.capturePath ? pathToFileURL(input.capturePath).href : "" };
+  const data = { ...input, capture: input.capturePath ? pathToFileURL(input.capturePath).href : "", captureSize: input.capturePath ? pngSize(input.capturePath) : undefined };
   delete (data as Record<string, unknown>).capturePath;
   const html = fs.readFileSync(path.join(TEMPLATES_DIR, "ad.html"), "utf8")
     .replace("{{CSS_URL}}", pathToFileURL(cssOut).href)

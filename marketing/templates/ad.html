@@ -34,7 +34,7 @@
   const isLaptop = (s.device || D.device) === "laptop";
   const bullets = (items, icon, d0) => `<ul class="bullets">${items.map((t, i) =>
     `<li class="a" style="--d:${d0 + i * .28}s"><span class="ic">${icon}</span><span>${esc(t)}</span></li>`).join("")}</ul>`;
-  const foot = D.footnote && s.layout !== "problem" ? `<div class="foot"><span>${esc(D.footnote)}</span></div>` : "";
+  const foot = D.footnote && D.capture && !["problem", "question"].includes(s.layout) ? `<div class="foot"><span>${esc(D.footnote)}</span></div>` : "";
   const bg = `<div class="bg"><div class="glow g1"></div><div class="glow g2"></div></div>`;
 
   let theme = "dark", html = "";
@@ -65,12 +65,34 @@
     case "problem":
       html = `<div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding-bottom:140px">${head(.15)}${bullets(s.bullets || [], "✕", .9)}</div>`;
       break;
+    case "question":
+      html = `<div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding-bottom:120px">
+        <div class="qbar a" style="--d:.1s"></div>
+        <h1 class="a q" style="--d:.3s">${esc(s.title)}</h1>
+        ${s.subtitle ? `<p class="sub a" style="--d:1.1s">${esc(s.subtitle)}</p>` : ""}</div>`;
+      break;
+    case "glimpse": {
+      const c = s.crop || { x: 0, y: 0, w: 1, h: 1 };
+      const cs = D.captureSize || { w: 1, h: 1 };
+      const ratio = (c.w * cs.w) / (c.h * cs.h);
+      const img = `<img src="${esc(D.capture)}" style="width:${100 / c.w}%; left:${-c.x / c.w * 100}%; top:${-c.y / c.h * 100}%">`;
+      const mark = s.showMark ? `<span class="logo"><span class="mark">${esc(b.logoMark)}</span></span>` : "";
+      html = `<div class="top a" style="--d:.1s">${mark}<span></span></div>
+        <div style="flex:1; display:flex; flex-direction:column; ${tall ? "justify-content:center; padding-bottom:160px" : ""}">
+        <div class="glimpse-wrap"><div class="glimpse a-rise" style="--d:.2s; aspect-ratio:${ratio.toFixed(4)}; width:${Math.round(Math.min(936, (tall ? 1100 : 700) * ratio))}px; --fx:${Math.round((s.focusX ?? .5) * 100)}%; --fy:${Math.round((s.focusY ?? .5) * 100)}%; --blur:${s.blur ?? 10}px; --focus:${Math.round((s.focus ?? .35) * 100)}%">
+          <div class="a-drift g-inner"><div class="g-blur">${img}</div><div class="g-sharp">${img}</div></div><div class="g-vignette"></div></div></div>
+        ${s.eyebrow ? `<div class="eyebrow a" style="--d:.9s">${esc(s.eyebrow)}</div>` : ""}
+        <h1 class="a" style="--d:1.05s">${esc(s.title)}</h1>
+        ${s.subtitle ? `<p class="sub a" style="--d:1.2s">${esc(s.subtitle)}</p>` : ""}</div>`;
+      break;
+    }
     case "cta":
       theme = "brand";
       html = `<div class="cta-wrap"><div class="a-pop" style="--d:.1s">${logo}</div>
         <h1 class="a" style="--d:.45s">${esc(s.title)}</h1>
         ${s.subtitle ? `<p class="sub a" style="--d:.6s">${esc(s.subtitle)}</p>` : ""}
-        ${s.eyebrow ? `<div class="pill a-pop" style="--d:.9s">${esc(s.eyebrow)}</div>` : ""}</div>`;
+        ${s.eyebrow ? `<div class="pill a-pop" style="--d:.9s">${esc(s.eyebrow)}</div>` : ""}
+        ${s.note ? `<p class="note a" style="--d:1.2s">${esc(s.note)}</p>` : ""}</div>`;
       break;
   }
   document.body.className = theme + " " + s.layout;

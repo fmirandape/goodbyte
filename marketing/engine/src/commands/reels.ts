@@ -4,7 +4,7 @@ import { spawn, execFileSync } from "node:child_process";
 import { chromium } from "playwright";
 import type { Product } from "../catalog.ts";
 import { runDir } from "../paths.ts";
-import { buildHtml, openScene, seek } from "../render.ts";
+import { buildHtml, openScene, seek, type SceneData } from "../render.ts";
 import { capturePath, loadCampaign } from "./images.ts";
 
 const W = 1080, H = 1920, FPS = 30, FADE = 0.5;
@@ -33,14 +33,17 @@ function ffmpeg(bin: string, args: string[], input?: (stdin: NodeJS.WritableStre
 
 /** Reel vertical 1080x1920, 30 fps, MP4 H.264 sin audio, con 4 escenas animadas y fundidos; guarda también cada escena como PNG. */
 export async function reels(p: Product) {
+  const c = loadCampaign(p);
+  await renderReel(p, c.reel.scenes, path.join(runDir(p.id), "reel"), `${p.id}-reel`, { badge: c.badge, footnote: c.footnote });
+}
+
+export async function renderReel(p: Product, scenes: SceneData[], out: string, name: string, extra: { badge?: string; footnote?: string }) {
   const brand = p.marketing.brand;
   if (!brand) throw new Error(`${p.id}: falta marketing.brand`);
-  const c = loadCampaign(p);
-  const scenes = c.reel.scenes;
+  const c = extra;
   if (scenes.length !== 4) throw new Error("El reel debe tener exactamente 4 escenas");
   const bin = ffmpegBin();
   const enc = encoder(bin);
-  const out = path.join(runDir(p.id), "reel");
   const tmp = path.join(out, ".tmp");
   fs.mkdirSync(tmp, { recursive: true });
 
@@ -50,11 +53,11 @@ export async function reels(p: Product) {
     for (const [i, s] of scenes.entries()) {
       const dur = s.duration ?? 4.5;
       const n = Math.round(dur * FPS);
-      const name = `${p.id}-escena-${i + 1}-${s.layout}`;
-      const html = buildHtml({ brand, scene: s, w: W, h: H, capturePath: capturePath(p, s.capture), badge: c.badge, footnote: c.footnote, device: p.marketing.capture?.device }, name);
+      const sceneName = `${name}-escena-${i + 1}-${s.layout}`;
+      const html = buildHtml({ brand, scene: s, w: W, h: H, capturePath: capturePath(p, s.capture), badge: c.badge, footnote: c.footnote, device: p.marketing.capture?.device }, sceneName);
       const page = await openScene(browser, html, W, H);
       await seek(page, 60_000);
-      await page.screenshot({ path: path.join(out, `${name}.png`) });
+      await page.screenshot({ path: path.join(out, `${sceneName}.png`) });
       const clip = path.join(tmp, `${i + 1}.mp4`);
       await ffmpeg(bin, ["-f", "image2pipe", "-framerate", String(FPS), "-c:v", "mjpeg", "-i", "-", "-vf", "scale=out_range=tv,format=yuv420p", ...enc, "-pix_fmt", "yuv420p", "-color_range", "tv", "-r", String(FPS), clip], async (stdin) => {
         for (let f = 0; f < n; f++) {
@@ -81,7 +84,7 @@ export async function reels(p: Product) {
     prev = label;
   }
   const total = clips.reduce((a, cl) => a + cl.dur, 0) - FADE * (clips.length - 1);
-  const final = path.join(out, `${p.id}-reel.mp4`);
+  const final = path.join(out, `${name}.mp4`);
   await ffmpeg(bin, [...inputs, "-filter_complex", filter.replace(/;$/, "") + ";[v]format=yuv420p[vout]", "-map", "[vout]", ...enc, "-pix_fmt", "yuv420p", "-color_range", "tv", "-r", String(FPS), "-movflags", "+faststart", final]);
   fs.rmSync(tmp, { recursive: true, force: true });
   console.log(`  ✓ ${path.basename(final)} (${total.toFixed(1)} s)`);

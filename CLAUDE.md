@@ -47,6 +47,11 @@ Ojo: `github.com/fmirandape/Canchago` NO contiene el código (solo un gitlink va
 - Escritorio 1280x800 @2x (marco de laptop) para anuncios y reel. La captura móvil (`panel-movil`) existe pero no se usa: la escena 2 pasó a escritorio porque en móvil la cifra se desborda (decisión de Farith, 2026-12-14).
 - Hallazgo: en móvil, la tarjeta "Valor estimado que vence en 90 días" del tablero se desborda con cifras grandes.
 
+## Campañas de expectativa
+- Plan: `strategy/campanas-expectativa.md`. Textos: `marketing/campaigns/<id>-expectativa.json` (4 piezas: pregunta, pista 1, pista 2, revelación).
+- `npm run marketing:teaser -- --product=<id>` → `marketing/output/<id>/<fecha>/expectativa/{feed,historia,reel}` + `textos.md`. Reutiliza las capturas de la corrida (usa `MARKETING_RUN=<fecha>` para apuntar a una corrida existente).
+- Sin fecha de lanzamiento; llamado: pedir demo por mensaje directo. Cuando existan las cuentas de Instagram y TikTok, agregar el @ en el campo `note` de la pieza 4.
+
 ## Estado del trabajo
 - 2026-12-13: Fases 1 y 2 hechas. Motor implementado; primera entrega de CanchaGo (4 imágenes + reel) en revisión. Vence360 pendiente (requiere Docker + `seed_demo` y `DEMO_PASSWORD`).
 

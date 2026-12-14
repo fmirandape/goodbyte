@@ -4,6 +4,7 @@ import { capture } from "./commands/capture.ts";
 import { images } from "./commands/images.ts";
 import { reels } from "./commands/reels.ts";
 import { preview } from "./commands/preview.ts";
+import { teaser } from "./commands/teaser.ts";
 
 const [cmd, ...rest] = process.argv.slice(2);
 const args = Object.fromEntries(
@@ -34,9 +35,12 @@ async function main() {
         await reels(p);
       }
       return preview();
+    case "marketing:teaser":
+      for (const p of selectProducts(args.product)) { console.log(`Expectativa · ${p.name}`); await teaser(p); }
+      return preview();
     case "marketing:preview": return preview();
     default:
-      console.log("Comandos: products:list | products:scan [--product=id] | marketing:capture|images|reels|all --product=id|all | marketing:preview");
+      console.log("Comandos: products:list | products:scan [--product=id] | marketing:capture|images|reels|teaser|all --product=id|all | marketing:preview");
       process.exitCode = 1;
   }
 }
