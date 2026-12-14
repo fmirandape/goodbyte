@@ -1,0 +1,63 @@
+{
+  "product": "canchago",
+  "audience": "dueños de canchas",
+  "notes": "Campaña de expectativa para dueños y emprendedores (Farith, 2026-12-14). Se lanza ya: busca el primer cliente. Llamado: pedir demo por mensaje directo; cuando existan las cuentas de Instagram y TikTok, agregar el @ en la pieza 4. Verificado en el prototipo: panel con ingresos, reservas de hoy y ocupación; calendario de reservas; finanzas. El enlace propio de reservas de cada cancha NO existe aún: va como 'muy pronto' (decisión de Farith).",
+  "footnote": "Captura real · datos de demostración",
+  "pieces": [
+    {
+      "id": "pregunta",
+      "layout": "question",
+      "duration": 4.5,
+      "title": "¿Sigues tomando reservas por WhatsApp y en un cuaderno?",
+      "subtitle": "Hay una forma más fácil.",
+      "caption": "¿Sigues tomando reservas por WhatsApp y en un cuaderno? 📒📱\n\nMensajes a toda hora, horarios cruzados, cuentas a mano… Hay una forma más fácil.\n\n#CanchasSintéticas #Fútbol5 #Pádel #Emprendedores"
+    },
+    {
+      "id": "pista-calendario",
+      "layout": "glimpse",
+      "duration": 4,
+      "capture": "calendario",
+      "crop": {
+        "x": 0.04,
+        "y": 0.11,
+        "w": 0.92,
+        "h": 0.4
+      },
+      "blur": 10,
+      "focus": 0.28,
+      "focusX": 0.11,
+      "focusY": 0.6,
+      "eyebrow": "Pista 1",
+      "title": "Cada reserva, en su lugar.",
+      "caption": "Pista 1 👀\n\nCada reserva, en su lugar. Sin cruces de horario.\n\nMuy pronto te contamos más."
+    },
+    {
+      "id": "pista-panel",
+      "layout": "glimpse",
+      "duration": 4,
+      "capture": "panel-dueno",
+      "crop": {
+        "x": 0.04,
+        "y": 0.35,
+        "w": 0.92,
+        "h": 0.33
+      },
+      "blur": 6,
+      "focus": 0.4,
+      "showMark": true,
+      "eyebrow": "Pista 2",
+      "title": "Tus números, al día.",
+      "caption": "Pista 2 📊\n\nIngresos del día, reservas y ocupación de tus canchas, de un vistazo.\n\n¿Ya adivinas qué viene?"
+    },
+    {
+      "id": "revelacion",
+      "layout": "cta",
+      "duration": 4.5,
+      "title": "Tus clientes reservan solos. Tú lo ves todo.",
+      "subtitle": "Reservas, calendario e ingresos en un solo panel. Y muy pronto, tu propio enlace de reservas.",
+      "eyebrow": "Pide una demo",
+      "note": "Escríbenos por mensaje directo",
+      "caption": "Te presentamos CanchaGo para dueños de canchas ⚽🏀🎾\n\nTus clientes reservan desde el navegador, sin descargar nada, y tú ves reservas, calendario, ocupación e ingresos en un solo panel. Muy pronto: tu propio enlace de reservas para compartir con tus clientes.\n\n¿Tienes canchas? Pide una demo por mensaje directo.\n\n#CanchaGo #CanchasSintéticas #Fútbol5 #Pádel"
+    }
+  ]
+}

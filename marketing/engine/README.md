@@ -14,7 +14,8 @@ npm run marketing:capture -- --product=canchago
 npm run marketing:images  -- --product=canchago
 npm run marketing:reels   -- --product=canchago
 npm run marketing:all     -- --product=canchago   # o --product=all
-npm run marketing:teaser  -- --product=canchago   # campaña de expectativa
+npm run marketing:teaser  -- --product=canchago   # campañas de expectativa (todas las del producto)
+npm run marketing:teaser  -- --product=canchago --campaign=duenos   # solo una
 npm run marketing:preview                   # abre marketing/output/index.html
 ```
 Salida: `marketing/output/<producto>/<AAAA-MM-DD>/{captures,images,reel}`. `MARKETING_RUN=<nombre>` cambia la carpeta de la corrida.
