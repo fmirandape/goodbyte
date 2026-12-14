@@ -51,6 +51,8 @@ Ojo: `github.com/fmirandape/Canchago` NO contiene el código (solo un gitlink va
 - Plan: `strategy/campanas-expectativa.md`. Textos: `marketing/campaigns/<id>-expectativa.json` (4 piezas: pregunta, pista 1, pista 2, revelación).
 - `npm run marketing:teaser -- --product=<id>` → `marketing/output/<id>/<fecha>/expectativa/{feed,historia,reel}` + `textos.md`. Reutiliza las capturas de la corrida (usa `MARKETING_RUN=<fecha>` para apuntar a una corrida existente).
 - Sin fecha de lanzamiento; llamado: pedir demo por mensaje directo. Cuando existan las cuentas de Instagram y TikTok, agregar el @ en el campo `note` de la pieza 4.
+- Varias campañas por producto: `<id>-expectativa-<público>.json` → salida en `expectativa-<público>/`; `--campaign=<público>` genera solo una.
+- CanchaGo tiene dos (Farith, 2026-12-14): `duenos` (dueños y emprendedores; se lanza ya, busca el primer cliente) y `jugadores` (reservan desde el navegador sin descargar nada; se lanza con el primer dueño cliente). El enlace propio de reservas de cada cancha **no existe aún** y se anuncia como "muy pronto" (decisión de Farith).
 
 ## Estado del trabajo
 - 2026-12-13: Fases 1 y 2 hechas. Motor implementado; primera entrega de CanchaGo (4 imágenes + reel) en revisión. Vence360 pendiente (requiere Docker + `seed_demo` y `DEMO_PASSWORD`).

@@ -36,11 +36,11 @@ async function main() {
       }
       return preview();
     case "marketing:teaser":
-      for (const p of selectProducts(args.product)) { console.log(`Expectativa · ${p.name}`); await teaser(p); }
+      for (const p of selectProducts(args.product)) { console.log(`Expectativa · ${p.name}`); await teaser(p, args.campaign); }
       return preview();
     case "marketing:preview": return preview();
     default:
-      console.log("Comandos: products:list | products:scan [--product=id] | marketing:capture|images|reels|teaser|all --product=id|all | marketing:preview");
+      console.log("Comandos: products:list | products:scan [--product=id] | marketing:capture|images|reels|teaser|all --product=id|all [--campaign=público] | marketing:preview");
       process.exitCode = 1;
   }
 }

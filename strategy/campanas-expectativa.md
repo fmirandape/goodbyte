@@ -46,6 +46,14 @@ Canales: Instagram y TikTok.
 - Comando: `npm run marketing:teaser -- --product=<id>` (imágenes en 2 formatos + reel + textos), salida en `marketing/output/<id>/<fecha>/expectativa/`.
 - Reutiliza las capturas existentes; no hace falta volver a levantar Vence360 salvo que se pida una zona nueva.
 
+## CanchaGo: dos públicos (Farith, 2026-12-14)
+Farith separó CanchaGo en dos campañas porque son públicos distintos:
+- **Dueños y emprendedores** (`canchago-expectativa-duenos.json`, se lanza ya): "¿Sigues tomando reservas por WhatsApp y en un cuaderno?" → pista calendario → pista panel → "Tus clientes reservan solos. Tú lo ves todo." + pide una demo.
+- **Jugadores** (`canchago-expectativa-jugadores.json`, se lanza con el primer dueño cliente porque hoy no hay canchas reales): "¿Otra app más solo para reservar una cancha?" → pista horarios → pista reserva → "Busca tu cancha y resérvala desde el navegador".
+- [V] Hoy: CanchaGo funciona en el navegador y cada cancha tiene su página (`/court/[id]`) para reservar sin instalar nada (prototipo con datos simulados).
+- [V por ausencia] No existe el enlace o página propia de cada dueño; el botón de compartir de la cancha no hace nada. Se anuncia como "muy pronto" por decisión de Farith. Es funcionalidad por construir en CanchaGo.
+
 ## Pendiente
+- Campaña de jugadores: al lanzarla, poner en la pieza 4 (`note`) el enlace de reservas del primer cliente.
 - Cuando existan las cuentas, poner el @ en `marketing/campaigns/<id>-expectativa.json` y regenerar.
 - Supuesto [S]: la revelación muestra el nombre del producto (es necesario para pedir la demo).

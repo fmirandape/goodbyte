@@ -1,0 +1,63 @@
+{
+  "product": "canchago",
+  "notes": "Campaña de expectativa para jugadores (Farith, 2026-12-14). Se lanza con el primer dueño cliente: hoy no hay canchas reales para reservar. Verificado: CanchaGo funciona en el navegador y cada cancha tiene su página para reservar sin instalar nada. El enlace propio de cada cancha es 'Próximamente' (decisión de Farith); al lanzar, poner el enlace del primer cliente en la pieza 4 (note).",
+  "footnote": "Captura real · datos de demostración",
+  "pieces": [
+    {
+      "id": "pregunta",
+      "layout": "question",
+      "duration": 4.5,
+      "title": "¿Otra app más solo para reservar una cancha?",
+      "subtitle": "Algo está por cambiar.",
+      "caption": "¿Otra app más solo para reservar una cancha? 📲🙄\n\nDescargar, registrarte, actualizar… Algo está por cambiar.\n\n#Fútbol5 #Pádel #Basketball #Canchas"
+    },
+    {
+      "id": "pista-horarios",
+      "layout": "glimpse",
+      "duration": 4,
+      "capture": "reserva-horario",
+      "crop": {
+        "x": 0,
+        "y": 0.44,
+        "w": 0.75,
+        "h": 0.3
+      },
+      "blur": 12,
+      "focus": 0.22,
+      "eyebrow": "Pista 1",
+      "title": "Tu horario. Tu cancha.",
+      "caption": "Pista 1 👀\n\nTu horario. Tu cancha. Sin llamadas y sin descargar nada.\n\nMuy pronto te contamos más.",
+      "focusX": 0.2,
+      "focusY": 0.6
+    },
+    {
+      "id": "pista-reserva",
+      "layout": "glimpse",
+      "duration": 4,
+      "capture": "mis-reservas",
+      "crop": {
+        "x": 0.04,
+        "y": 0.16,
+        "w": 0.92,
+        "h": 0.34
+      },
+      "blur": 6,
+      "focus": 0.4,
+      "showMark": true,
+      "eyebrow": "Pista 2",
+      "title": "Reservar va a ser así de simple.",
+      "caption": "Pista 2 ✅\n\nReserva confirmada, con tu código QR listo para llegar a jugar.\n\n¿Ya adivinas qué viene?"
+    },
+    {
+      "id": "revelacion",
+      "layout": "cta",
+      "duration": 4.5,
+      "title": "Busca tu cancha y resérvala desde el navegador",
+      "subtitle": "Sin descargar nada. Muy pronto, desde el enlace de reservas de tu cancha.",
+      "eyebrow": "Próximamente",
+      "note": "Pregúntale a tu cancha por CanchaGo",
+      "caption": "Te presentamos CanchaGo ⚽🏀🎾\n\nBusca tu cancha de fútbol, basketball o pádel, elige fecha, hora y duración, y recibe tu reserva con código QR. Todo desde el navegador, sin descargar ninguna app.\n\nMuy pronto: el enlace de reservas de tu cancha favorita.\n\n#CanchaGo #Fútbol5 #Pádel #Basketball"
+    }
+  ],
+  "audience": "jugadores"
+}
