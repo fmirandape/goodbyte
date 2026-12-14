@@ -56,7 +56,7 @@ export async function reels(p: Product) {
       await seek(page, 60_000);
       await page.screenshot({ path: path.join(out, `${name}.png`) });
       const clip = path.join(tmp, `${i + 1}.mp4`);
-      await ffmpeg(bin, ["-f", "image2pipe", "-framerate", String(FPS), "-c:v", "mjpeg", "-i", "-", ...enc, "-pix_fmt", "yuv420p", "-r", String(FPS), clip], async (stdin) => {
+      await ffmpeg(bin, ["-f", "image2pipe", "-framerate", String(FPS), "-c:v", "mjpeg", "-i", "-", "-vf", "scale=out_range=tv,format=yuv420p", ...enc, "-pix_fmt", "yuv420p", "-color_range", "tv", "-r", String(FPS), clip], async (stdin) => {
         for (let f = 0; f < n; f++) {
           await seek(page, (f / FPS) * 1000);
           const buf = await page.screenshot({ type: "jpeg", quality: 95 });
@@ -82,7 +82,7 @@ export async function reels(p: Product) {
   }
   const total = clips.reduce((a, cl) => a + cl.dur, 0) - FADE * (clips.length - 1);
   const final = path.join(out, `${p.id}-reel.mp4`);
-  await ffmpeg(bin, [...inputs, "-filter_complex", filter.replace(/;$/, ""), "-map", "[v]", ...enc, "-pix_fmt", "yuv420p", "-r", String(FPS), "-movflags", "+faststart", final]);
+  await ffmpeg(bin, [...inputs, "-filter_complex", filter.replace(/;$/, "") + ";[v]format=yuv420p[vout]", "-map", "[vout]", ...enc, "-pix_fmt", "yuv420p", "-color_range", "tv", "-r", String(FPS), "-movflags", "+faststart", final]);
   fs.rmSync(tmp, { recursive: true, force: true });
   console.log(`  ✓ ${path.basename(final)} (${total.toFixed(1)} s)`);
 }

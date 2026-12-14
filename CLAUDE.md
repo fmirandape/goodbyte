@@ -38,6 +38,9 @@ Ojo: `github.com/fmirandape/Canchago` NO contiene el código (solo un gitlink va
 - CanchaGo: se sirve `dist/` ya compilado en solo lectura (su bundle coincide con el código actual). Se evitan las pantallas de bienvenida y perfil porque muestran "GoBall". CanchaGo se comunica como "Próximamente".
 - Hallazgos de la app CanchaGo en web: la gráfica semanal del panel del dueño no muestra barras y el precio inferior del detalle de cancha se ve en vertical. No se usan esas zonas en anuncios.
 
+## Historial de corridas
+- 2026-12-13 (hora de Colombia): primera corrida en la Mac de CanchaGo, correcta: 7 capturas con fotos reales, 4 imágenes y reel de 17,5 s. Arreglos posteriores: la fecha de la corrida usa la hora local y se fija una vez (antes se usaba UTC y fallaba si se cruzaba la medianoche); el reel se codifica en yuv420p de rango limitado (antes salía como yuvj420p, que algunas redes rechazan).
+
 ## Estado del trabajo
 - 2026-12-13: Fases 1 y 2 hechas. Motor implementado; primera entrega de CanchaGo (4 imágenes + reel) en revisión. Vence360 pendiente (requiere Docker + `seed_demo` y `DEMO_PASSWORD`).
 
