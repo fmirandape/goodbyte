@@ -10,10 +10,12 @@ const require = createRequire(import.meta.url);
 
 export interface SceneData {
   layout: "hero" | "feature" | "benefits" | "problem" | "cta";
+  /** Marco del dispositivo para la captura: teléfono (por defecto) o laptop. */
+  device?: "phone" | "laptop";
   eyebrow?: string; title: string; subtitle?: string; capture?: string; chips?: string[]; bullets?: string[]; duration?: number;
 }
 
-export interface RenderInput { brand: Brand; scene: SceneData; w: number; h: number; capturePath?: string; badge?: string; footnote?: string }
+export interface RenderInput { brand: Brand; scene: SceneData; w: number; h: number; capturePath?: string; badge?: string; footnote?: string; device?: "phone" | "laptop" }
 
 function fontUrl(): string {
   const pkg = path.dirname(require.resolve("@fontsource-variable/inter/package.json"));

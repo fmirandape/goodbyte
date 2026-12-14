@@ -41,6 +41,12 @@ Ojo: `github.com/fmirandape/Canchago` NO contiene el código (solo un gitlink va
 ## Historial de corridas
 - 2026-12-13 (hora de Colombia): primera corrida en la Mac de CanchaGo, correcta: 7 capturas con fotos reales, 4 imágenes y reel de 17,5 s. Arreglos posteriores: la fecha de la corrida usa la hora local y se fija una vez (antes se usaba UTC y fallaba si se cruzaba la medianoche); el reel se codifica en yuv420p de rango limitado (antes salía como yuvj420p, que algunas redes rechazan).
 
+## Vence360 en el motor
+- Capturas contra el stack de Docker con "Empresa Demo SAS" (`seed_demo`). URL por defecto http://localhost; se cambia con `GOODBYTE_VENCE360_URL`. La contraseña demo va en `VENCE360_DEMO_PASSWORD` (nunca en archivos).
+- Para no tocar el repo de Vence360, el stack se levanta desde un clon en `marketing/.cache/vence360` (ignorado por git) con su propio `.env` y puerto 8360.
+- Escritorio 1280x800 @2x (marco de laptop) para anuncios y reel. La captura móvil (`panel-movil`) existe pero no se usa: la escena 2 pasó a escritorio porque en móvil la cifra se desborda (decisión de Farith, 2026-12-14).
+- Hallazgo: en móvil, la tarjeta "Valor estimado que vence en 90 días" del tablero se desborda con cifras grandes.
+
 ## Estado del trabajo
 - 2026-12-13: Fases 1 y 2 hechas. Motor implementado; primera entrega de CanchaGo (4 imágenes + reel) en revisión. Vence360 pendiente (requiere Docker + `seed_demo` y `DEMO_PASSWORD`).
 

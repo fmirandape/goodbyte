@@ -8,7 +8,11 @@ export interface CaptureAction {
   path?: string;
   text?: string;
   placeholder?: string;
+  /** fill: campo por su etiqueta visible (alternativa a placeholder) */
+  label?: string;
   value?: string;
+  /** fill: toma el valor de esta variable de entorno (para contraseñas de demo; nunca se escriben en archivos) */
+  valueEnv?: string;
   ms?: number;
   name?: string;
   y?: number;
@@ -19,7 +23,7 @@ export interface CaptureConfig {
   serve: { type: "static"; dir: string; port?: number } | { type: "url"; baseUrl: string };
   viewport: { width: number; height: number; deviceScaleFactor: number };
   device: "phone" | "laptop";
-  flows: { name: string; actions: CaptureAction[] }[];
+  flows: { name: string; actions: CaptureAction[]; viewport?: { width: number; height: number; deviceScaleFactor: number } }[];
 }
 
 export interface Product {
@@ -51,6 +55,10 @@ export interface Brand {
   font: string;
   logoMark: string;
   logoText: [string, string];
+  /** Color de la segunda parte del nombre (por defecto, primary). */
+  logoAccent?: string;
+  /** Color de la segunda parte del nombre sobre el fondo de marca (escena final). Por defecto, dark. */
+  logoAccentOnBrand?: string;
 }
 
 interface CatalogEntry { id: string; config: string; doc: string; active: boolean }

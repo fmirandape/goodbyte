@@ -51,7 +51,7 @@ export async function reels(p: Product) {
       const dur = s.duration ?? 4.5;
       const n = Math.round(dur * FPS);
       const name = `${p.id}-escena-${i + 1}-${s.layout}`;
-      const html = buildHtml({ brand, scene: s, w: W, h: H, capturePath: capturePath(p, s.capture), badge: c.badge, footnote: c.footnote }, name);
+      const html = buildHtml({ brand, scene: s, w: W, h: H, capturePath: capturePath(p, s.capture), badge: c.badge, footnote: c.footnote, device: p.marketing.capture?.device }, name);
       const page = await openScene(browser, html, W, H);
       await seek(page, 60_000);
       await page.screenshot({ path: path.join(out, `${name}.png`) });

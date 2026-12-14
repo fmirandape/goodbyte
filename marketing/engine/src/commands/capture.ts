@@ -16,7 +16,16 @@ async function run(page: Page, base: string, a: CaptureAction, outDir: string, d
   switch (a.do) {
     case "goto": await page.goto(base + (a.path || "/"), { waitUntil: "networkidle" }); break;
     case "click": await page.getByText(a.text!, { exact: true }).first().click(); break;
-    case "fill": await page.getByPlaceholder(a.placeholder!).first().fill(a.value || ""); break;
+    case "fill": {
+      let value = a.value || "";
+      if (a.valueEnv) {
+        value = process.env[a.valueEnv] || "";
+        if (!value) throw new Error(`Define la variable de entorno ${a.valueEnv}`);
+      }
+      const field = a.label ? page.getByLabel(a.label, { exact: true }) : page.getByPlaceholder(a.placeholder!);
+      await field.first().fill(value);
+      break;
+    }
     case "wait": await page.waitForTimeout(a.ms ?? 1000); break;
     case "scroll": await page.mouse.wheel(0, a.y ?? 400); await page.waitForTimeout(400); break;
     case "scrollTo":
@@ -59,7 +68,8 @@ export async function capture(p: Product): Promise<string[]> {
   const done: string[] = [];
   try {
     for (const flow of cfg.flows) {
-      const ctx = await browser.newContext({ viewport: { width: cfg.viewport.width, height: cfg.viewport.height }, deviceScaleFactor: cfg.viewport.deviceScaleFactor, locale: "es-CO" });
+      const vp = flow.viewport || cfg.viewport;
+      const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: vp.deviceScaleFactor, locale: "es-CO", timezoneId: "America/Bogota" });
       const page = await ctx.newPage();
       try {
         for (const a of flow.actions) await run(page, base, a, outDir, done);
